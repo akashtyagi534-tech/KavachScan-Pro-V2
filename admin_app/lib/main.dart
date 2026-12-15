@@ -1499,7 +1499,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen>
                       const KavachAdminShieldLogo(size: 76),
                       const SizedBox(height: 14),
                       const Text(
-                        "KavachScan Pro Max",
+                        "KavachScan Pro V2",
                         style: TextStyle(
                             fontSize: 20, fontWeight: FontWeight.w800),
                       ),
