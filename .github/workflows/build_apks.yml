@@ -1,0 +1,1792 @@
+name: Build KavachScan Client & Admin APKs
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'client_app/**'
+      - 'admin_app/**'
+      - '.github/workflows/build_apks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-client-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-client-${{ hashFiles('client_app/pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-client-
+            ${{ runner.os }}-gradle-
+      - name: Initialize, Generate Icons, Patch Gradle/Manifest & Build Client APK
+        working-directory: client_app
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          rm -f pubspec.lock
+          flutter create --org com.kavachscan.client --project-name kavachscan_client --platforms=android .
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/kavach-release.p12
+            {
+              echo "storeFile=kavach-release.p12"
+              echo "storePassword=$ANDROID_KEYSTORE_PASSWORD"
+              echo "keyAlias=$ANDROID_KEY_ALIAS"
+              echo "keyPassword=$ANDROID_KEY_PASSWORD"
+            } > android/key.properties
+            echo "Release signing keystore installed."
+          fi
+          mkdir -p ~/.gradle
+          cat << 'EOF' > ~/.gradle/init.gradle
+          allprojects {
+              configurations.all {
+                  resolutionStrategy.eachDependency { details ->
+                      if (details.requested.group == 'org.jetbrains.kotlin' && details.requested.name.startsWith('kotlin-stdlib')) {
+                          details.useVersion '1.9.24'
+                      }
+                  }
+              }
+          }
+          EOF
+          python3 -m pip install -q pillow || true
+          python3 - << 'PYEOF'
+          import glob, os, re, textwrap
+          try:
+              from PIL import Image, ImageDraw
+              src_path = 'assets/branding/client_icon_source.jpg'
+              if os.path.exists(src_path):
+                  im = Image.open(src_path).convert('RGBA')
+                  w, h = im.size
+                  margin = int(w * 0.03)
+                  im = im.crop((margin, margin, w - margin, h - margin))
+                  nw, nh = im.size
+                  # Clean tiny bottom-right corner badge with matching mirrored obsidian circuit patch
+                  patch_size = int(nw * 0.11)
+                  patch = im.crop((margin, nh - patch_size - margin, margin + patch_size, nh - margin)).transpose(Image.FLIP_LEFT_RIGHT)
+                  im.paste(patch, (nw - patch_size, nh - patch_size))
+                  im.resize((512, 512), Image.LANCZOS).save('assets/branding/ic_launcher_512.png')
+                  densities = {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}
+                  for den, px in densities.items():
+                      out_dir = f'android/app/src/main/res/mipmap-{den}'
+                      os.makedirs(out_dir, exist_ok=True)
+                      sq = im.resize((px, px), Image.LANCZOS)
+                      sq.save(f'{out_dir}/ic_launcher.png')
+                      mask = Image.new('L', (px, px), 0)
+                      ImageDraw.Draw(mask).ellipse((0, 0, px - 1, px - 1), fill=255)
+                      rnd = Image.new('RGBA', (px, px), (0, 0, 0, 0))
+                      rnd.paste(sq, (0, 0), mask)
+                      rnd.save(f'{out_dir}/ic_launcher_round.png')
+          except Exception as icon_err:
+              print('Icon gen warning:', icon_err)
+
+          for p in glob.glob('android/settings.gradle*'):
+              with open(p, 'r') as f: c = f.read()
+              c = re.sub(r'(id\s*\(?\s*["\']org\.jetbrains\.kotlin\.android["\']\s*\)?\s*version\s*["\'])[^"\']+(["\'])', r'\g<1>1.9.24\2', c)
+              with open(p, 'w') as f: f.write(c)
+          for p in glob.glob('android/build.gradle*'):
+              with open(p, 'r') as f: c = f.read()
+              c = re.sub(r'(ext\.kotlin_version\s*=\s*["\'])[^"\']+(["\'])', r'\g<1>1.9.24\2', c)
+              with open(p, 'w') as f: f.write(c)
+          for p in glob.glob('android/app/build.gradle*'):
+              with open(p, 'r') as f: c = f.read()
+              c = re.sub(r'compileSdk\s*=\s*flutter\.compileSdkVersion', 'compileSdk = 34', c)
+              c = re.sub(r'compileSdkVersion\s+flutter\.compileSdkVersion', 'compileSdkVersion 34', c)
+              c = re.sub(r'minSdk\s*=\s*flutter\.minSdkVersion', 'minSdk = 24', c)
+              c = re.sub(r'minSdkVersion\s+flutter\.minSdkVersion', 'minSdkVersion 24', c)
+              c = re.sub(r'minSdk\s+flutter\.minSdkVersion', 'minSdk 24', c)
+              c = re.sub(r'minSdkVersion\s+\d+', 'minSdkVersion 24', c)
+              c = re.sub(r'minSdk\s*=\s*\d+', 'minSdk = 24', c)
+              signing_block = '\n'.join([
+                  '    signingConfigs {',
+                  '        kavachRelease {',
+                  '            def kh = rootProject.file("key.properties")',
+                  '            if (kh.exists()) {',
+                  '                def kp = new Properties()',
+                  '                kh.withInputStream { kp.load(it) }',
+                  '                storeFile file(kp["storeFile"])',
+                  '                storePassword kp["storePassword"]',
+                  '                keyAlias kp["keyAlias"]',
+                  '                keyPassword kp["keyPassword"]',
+                  '            }',
+                  '        }',
+                  '    }',
+              ]) + '\n'
+              if 'kavachRelease' not in c and '\n    buildTypes {' in c:
+                  c = c.replace('\n    buildTypes {', '\n' + signing_block + '    buildTypes {', 1)
+              pick = 'rootProject.file("key.properties").exists() ? signingConfigs.kavachRelease : signingConfigs.debug'
+              c = c.replace('signingConfig = signingConfigs.debug', 'signingConfig = ' + pick)
+              c = c.replace('signingConfig signingConfigs.debug', 'signingConfig ' + pick)
+              with open(p, 'w') as f: f.write(c)
+          manifest_path = 'android/app/src/main/AndroidManifest.xml'
+          with open(manifest_path, 'r') as f: m = f.read()
+          perms = '''
+              <uses-permission android:name="android.permission.INTERNET"/>
+              <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+              <uses-permission android:name="android.permission.CAMERA"/>
+              <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+              <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+              <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+              <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
+              <queries>
+                  <intent>
+                      <action android:name="android.intent.action.MAIN"/>
+                      <category android:name="android.intent.category.LAUNCHER"/>
+                  </intent>
+                  <intent>
+                      <action android:name="android.speech.RecognitionService"/>
+                  </intent>
+                  <intent>
+                      <action android:name="android.intent.action.TTS_SERVICE"/>
+                  </intent>
+                  <intent>
+                      <action android:name="android.intent.action.VIEW"/>
+                      <data android:scheme="https"/>
+                  </intent>
+                  <intent>
+                      <action android:name="android.intent.action.DIAL"/>
+                  </intent>
+              </queries>
+          '''
+          if 'READ_EXTERNAL_STORAGE' not in m:
+              m = m.replace('<application', perms + '\n    <application', 1)
+          if 'REQUEST_INSTALL_PACKAGES' not in m:
+              m = m.replace(
+                  '<application',
+                  '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>\n    <application',
+                  1,
+              )
+          if 'requestLegacyExternalStorage' not in m:
+              m = m.replace('<application', '<application android:requestLegacyExternalStorage="true"', 1)
+          if 'usesCleartextTraffic' not in m:
+              m = m.replace('<application', '<application android:usesCleartextTraffic="true"', 1)
+          if 'android:roundIcon=' not in m:
+              m = m.replace('android:icon="@mipmap/ic_launcher"', 'android:icon="@mipmap/ic_launcher"\n        android:roundIcon="@mipmap/ic_launcher_round"', 1)
+          os.makedirs('android/app/src/main/res/xml', exist_ok=True)
+          file_paths_xml = '''<?xml version="1.0" encoding="utf-8"?>
+          <paths xmlns:android="http://schemas.android.com/apk/res/android">
+              <files-path name="app_files" path="."/>
+              <cache-path name="cache" path="."/>
+              <external-files-path name="ext_files" path="."/>
+              <external-path name="external" path="."/>
+          </paths>
+          '''
+          with open('android/app/src/main/res/xml/file_paths.xml', 'w') as fx:
+              fx.write(textwrap.dedent(file_paths_xml).lstrip())
+          file_provider_xml = '''
+              <provider
+                  android:name="androidx.core.content.FileProvider"
+                  android:authorities="${applicationId}.fileprovider"
+                  android:exported="false"
+                  android:grantUriPermissions="true">
+                  <meta-data
+                      android:name="android.support.FILE_PROVIDER_PATHS"
+                      android:resource="@xml/file_paths"/>
+              </provider>
+          '''
+          if 'androidx.core.content.FileProvider' not in m:
+              m = m.replace('</application>', file_provider_xml + '\n    </application>', 1)
+          intent_filters = '''
+              <intent-filter>
+                  <action android:name="android.intent.action.VIEW"/>
+                  <category android:name="android.intent.category.DEFAULT"/>
+                  <category android:name="android.intent.category.BROWSABLE"/>
+                  <data android:scheme="content"/>
+                  <data android:scheme="file"/>
+                  <data android:mimeType="application/vnd.android.package-archive"/>
+              </intent-filter>
+              <intent-filter>
+                  <action android:name="android.intent.action.VIEW"/>
+                  <category android:name="android.intent.category.DEFAULT"/>
+                  <data android:scheme="content"/>
+                  <data android:scheme="file"/>
+                  <data android:mimeType="application/octet-stream"/>
+              </intent-filter>
+              <intent-filter>
+                  <action android:name="android.intent.action.SEND"/>
+                  <category android:name="android.intent.category.DEFAULT"/>
+                  <data android:mimeType="application/vnd.android.package-archive"/>
+                  <data android:mimeType="application/octet-stream"/>
+                  <data android:mimeType="*/*"/>
+              </intent-filter>
+          '''
+          if 'application/vnd.android.package-archive' not in m:
+              m = m.replace('</activity>', intent_filters + '\n        </activity>', 1)
+          vpn_service_xml = '''
+              <service
+                  android:name=".KavachPacketSnifferVpn"
+                  android:permission="android.permission.BIND_VPN_SERVICE"
+                  android:exported="true">
+                  <intent-filter>
+                      <action android:name="android.net.VpnService"/>
+                  </intent-filter>
+              </service>
+              <service
+                  android:name=".KavachSnifferVpnService"
+                  android:permission="android.permission.BIND_VPN_SERVICE"
+                  android:exported="true">
+                  <intent-filter>
+                      <action android:name="android.net.VpnService"/>
+                  </intent-filter>
+              </service>
+          '''
+          if 'KavachPacketSnifferVpn' not in m or 'KavachSnifferVpnService' not in m:
+              m = m.replace('</application>', vpn_service_xml + '\n    </application>', 1)
+          with open(manifest_path, 'w') as f: f.write(m)
+          kt_path = 'android/app/src/main/kotlin/com/kavachscan/client/kavachscan_client/MainActivity.kt'
+          kt_code = '''
+          package com.kavachscan.client.kavachscan_client
+
+          import android.app.Activity
+          import android.content.Intent
+          import android.content.pm.ApplicationInfo
+          import android.content.pm.PackageManager
+          import android.graphics.Bitmap
+          import android.graphics.Canvas
+          import android.graphics.drawable.BitmapDrawable
+          import android.net.Uri
+          import android.net.VpnService
+          import android.os.Build
+          import android.os.Bundle
+          import android.provider.OpenableColumns
+          import android.provider.Settings
+          import android.os.Debug
+          import android.util.Base64
+          import android.view.WindowManager
+          import androidx.core.content.FileProvider
+          import io.flutter.embedding.android.FlutterActivity
+          import io.flutter.embedding.engine.FlutterEngine
+          import io.flutter.plugin.common.MethodChannel
+          import java.io.ByteArrayOutputStream
+          import java.io.File
+          import java.io.FileInputStream
+          import java.io.FileOutputStream
+          import java.security.MessageDigest
+
+          class MainActivity: FlutterActivity() {
+              private val CHANNEL = "com.kavachscan/shared_file"
+              private val INSTALLED_APPS_CHANNEL = "com.kavachscan/installed_apps"
+              private val UPDATER_CHANNEL = "com.kavachscan/updater"
+              private val TRAFFIC_CHANNEL = "com.kavachscan.pro/traffic_sniffer"
+              private val TRAFFIC_CHANNEL_V640 = "com.kavachscan/traffic_sniffer"
+              private val SELF_ARMOR_CHANNEL = "com.kavachscan/self_armor"
+              private val VPN_CONSENT_REQUEST = 7109
+              private var pendingPath: String? = null
+              private var methodChannel: MethodChannel? = null
+              private var trafficChannel: MethodChannel? = null
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  // v6.1.0 - screen recording & screenshots permanently allowed.
+                  window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                  handleIncomingIntent(intent)
+              }
+
+              override fun onNewIntent(intent: Intent) {
+                  super.onNewIntent(intent)
+                  setIntent(intent)
+                  handleIncomingIntent(intent)
+                  if (pendingPath != null) {
+                      methodChannel?.invokeMethod("onSharedFile", pendingPath)
+                  }
+              }
+
+              override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+                  super.configureFlutterEngine(flutterEngine)
+                  methodChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
+                  methodChannel?.setMethodCallHandler { call, result ->
+                      if (call.method == "getInitialSharedFile") {
+                          val p = pendingPath
+                          pendingPath = null
+                          result.success(p)
+                      } else {
+                          result.notImplemented()
+                      }
+                  }
+
+                  val appsChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, INSTALLED_APPS_CHANNEL)
+                  appsChannel.setMethodCallHandler { call, result ->
+                      when (call.method) {
+                          "getInstalledApps" -> {
+                              Thread {
+                                  try {
+                                      val list = loadInstalledUserApps()
+                                      runOnUiThread { result.success(list) }
+                                  } catch (e: Exception) {
+                                      runOnUiThread { result.error("APPS_ERR", e.message, null) }
+                                  }
+                              }.start()
+                          }
+                          "copyApkToCache" -> {
+                              val srcPath = call.argument<String>("sourceDir") ?: ""
+                              Thread {
+                                  try {
+                                      val srcFile = File(srcPath)
+                                      val outFile = File(cacheDir, "audit_installed_target.apk")
+                                      FileInputStream(srcFile).use { input ->
+                                          FileOutputStream(outFile).use { output ->
+                                              input.copyTo(output)
+                                          }
+                                      }
+                                      runOnUiThread { result.success(outFile.absolutePath) }
+                                  } catch (e: Exception) {
+                                      runOnUiThread { result.error("COPY_ERR", e.message, null) }
+                                  }
+                              }.start()
+                          }
+                          else -> result.notImplemented()
+                      }
+                  }
+
+                  val updaterChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, UPDATER_CHANNEL)
+                  updaterChannel.setMethodCallHandler { call, result ->
+                      if (call.method == "installApk") {
+                          val path = call.argument<String>("filePath") ?: ""
+                          try {
+                              val apkFile = File(path)
+                              if (!apkFile.exists()) {
+                                  result.error("NOT_FOUND", "APK file not found: $path", null)
+                                  return@setMethodCallHandler
+                              }
+                              val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", apkFile)
+                              val intent = Intent(Intent.ACTION_VIEW).apply {
+                                  setDataAndType(uri, "application/vnd.android.package-archive")
+                                  addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                              }
+                              startActivity(intent)
+                              result.success(true)
+                          } catch (e: Exception) {
+                              result.error("INSTALL_ERR", e.message, null)
+                          }
+                      } else {
+                          result.notImplemented()
+                      }
+                  }
+
+                  // v5.0.0 - local VPN-based session capture (no root required).
+                  val traffic = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, TRAFFIC_CHANNEL)
+                  trafficChannel = traffic
+                  KavachSnifferBridge.channel = traffic
+                  traffic.setMethodCallHandler { call, result ->
+                      when (call.method) {
+                          "startSniffer", "startVpnSniffer" -> {
+                              val consent = VpnService.prepare(this)
+                              if (consent != null) {
+                                  startActivityForResult(consent, VPN_CONSENT_REQUEST)
+                                  result.success(mapOf("ok" to false, "running" to false, "needsConsent" to true))
+                              } else {
+                                  startKavachSniffer()
+                                  result.success(mapOf("ok" to true, "running" to true))
+                              }
+                          }
+                          "stopSniffer", "stopVpnSniffer" -> {
+                              stopService(Intent(this, KavachPacketSnifferVpn::class.java))
+                              stopService(Intent(this, KavachSnifferVpnService::class.java))
+                              KavachSnifferBridge.isRunning = false
+                              result.success(mapOf("ok" to true, "running" to false))
+                          }
+                          "isRunning" -> result.success(mapOf("running" to KavachSnifferBridge.isRunning))
+                          "getCapturedEvents" -> result.success(KavachSnifferBridge.snapshot())
+                          "pollCapturedTokens" -> result.success(KavachSnifferBridge.tokensSnapshot())
+                          "openCaInstallSettings" -> {
+                              val opened = openCaInstallSettings()
+                              result.success(mapOf(
+                                  "ok" to opened,
+                                  "opened" to opened,
+                                  "guide" to "Security -> Encryption & credentials -> Install a certificate -> CA certificate"
+                              ))
+                          }
+                          "clearCapturedEvents" -> {
+                              KavachSnifferBridge.clear()
+                              result.success(true)
+                          }
+                          else -> result.notImplemented()
+                      }
+                  }
+
+                  // v6.4.0 - new channel name + header/token sniffer methods.
+                  val trafficV640 = MethodChannel(
+                      flutterEngine.dartExecutor.binaryMessenger,
+                      TRAFFIC_CHANNEL_V640
+                  )
+                  KavachSnifferBridge.channel = trafficV640
+                  trafficV640.setMethodCallHandler { call, result ->
+                      when (call.method) {
+                          "startVpnSniffer", "startSniffer" -> {
+                              val consent = VpnService.prepare(this)
+                              if (consent != null) {
+                                  startActivityForResult(consent, VPN_CONSENT_REQUEST)
+                                  result.success(mapOf("ok" to false, "running" to false, "needsConsent" to true))
+                              } else {
+                                  startKavachSniffer()
+                                  result.success(mapOf("ok" to true, "running" to true))
+                              }
+                          }
+                          "stopVpnSniffer", "stopSniffer" -> {
+                              stopService(Intent(this, KavachSnifferVpnService::class.java))
+                              stopService(Intent(this, KavachPacketSnifferVpn::class.java))
+                              KavachSnifferBridge.isRunning = false
+                              result.success(mapOf("ok" to true, "running" to false))
+                          }
+                          "isRunning" -> result.success(mapOf("running" to KavachSnifferBridge.isRunning))
+                          "getCapturedEvents" -> result.success(KavachSnifferBridge.snapshot())
+                          "pollCapturedTokens" -> result.success(KavachSnifferBridge.tokensSnapshot())
+                          "openCaInstallSettings" -> {
+                              val opened = openCaInstallSettings()
+                              result.success(mapOf(
+                                  "ok" to opened,
+                                  "opened" to opened,
+                                  "guide" to "Security -> Encryption & credentials -> Install a certificate -> CA certificate"
+                              ))
+                          }
+                          "clearCapturedEvents" -> {
+                              KavachSnifferBridge.clear()
+                              result.success(true)
+                          }
+                          else -> result.notImplemented()
+                      }
+                  }
+
+                  // v6.1.0 - anti-hook / signature armor; FLAG_SECURE stays cleared.
+                  val armorChannel = MethodChannel(
+                      flutterEngine.dartExecutor.binaryMessenger,
+                      SELF_ARMOR_CHANNEL
+                  )
+                  armorChannel.setMethodCallHandler { call, result ->
+                      when (call.method) {
+                          "isDebuggerAttached" -> {
+                              val debuggable =
+                                  (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+                              result.success(Debug.isDebuggerConnected() || debuggable)
+                          }
+                          "hasHookArtifacts" -> result.success(hasHookArtifacts())
+                          "getSignatureSha256" -> result.success(signatureSha256())
+                          // v6.1.0 - always clear, never set, FLAG_SECURE.
+                          "setSecureFlag", "clearSecureFlag" -> {
+                              runOnUiThread {
+                                  try {
+                                      window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                                      result.success(true)
+                                  } catch (_: Exception) {
+                                      result.success(false)
+                                  }
+                              }
+                          }
+                          else -> result.notImplemented()
+                      }
+                  }
+              }
+
+              override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+                  super.onActivityResult(requestCode, resultCode, data)
+                  if (requestCode == VPN_CONSENT_REQUEST) {
+                      if (resultCode == Activity.RESULT_OK) startKavachSniffer()
+                  }
+              }
+
+              override fun onDestroy() {
+                  if (KavachSnifferBridge.channel === trafficChannel) {
+                      KavachSnifferBridge.channel = null
+                  }
+                  KavachSnifferBridge.isRunning = false
+                  super.onDestroy()
+              }
+
+              private fun signatureSha256(): String {
+                  return try {
+                      val pm = packageManager
+                      val pkg = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                          pm.getPackageInfo(packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+                      } else {
+                          @Suppress("DEPRECATION")
+                          pm.getPackageInfo(packageName, PackageManager.GET_SIGNATURES)
+                      }
+                      val signature = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                          pkg.signingInfo?.apkContentsSigners?.firstOrNull()
+                      } else {
+                          @Suppress("DEPRECATION")
+                          pkg.signatures?.firstOrNull()
+                      } ?: return ""
+                      val digest = MessageDigest.getInstance("SHA-256")
+                      digest.digest(signature.toByteArray()).joinToString("") {
+                          (it.toInt() and 0xFF).toString(16).padStart(2, '0').uppercase()
+                      }
+                  } catch (_: Exception) {
+                      ""
+                  }
+              }
+
+              private fun hasHookArtifacts(): Boolean {
+                  val paths = listOf(
+                      "/system/bin/frida-server",
+                      "/system/xbin/frida-server",
+                      "/data/local/tmp/frida-server",
+                      "/data/local/tmp/re.frida.server",
+                      "/sbin/magisk",
+                      "/system/xbin/magisk",
+                      "/system/bin/magisk",
+                      "/system/app/Superuser.apk",
+                      "/system/xbin/su",
+                      "/system/bin/su",
+                      "/su/bin/su"
+                  )
+                  for (path in paths) {
+                      try {
+                          if (File(path).exists()) return true
+                      } catch (_: Exception) {
+                      }
+                  }
+                  val markers = listOf(
+                      "frida", "xposed", "substrate", "magisk", "riru", "zygisk", "lsposed"
+                  )
+                  for (path in listOf(
+                      "/proc/self/maps", "/proc/self/status", "/proc/self/cmdline"
+                  )) {
+                      try {
+                          val text = File(path).readText().lowercase()
+                          if (markers.any { text.contains(it) }) return true
+                      } catch (_: Exception) {
+                      }
+                  }
+                  return false
+              }
+
+              private fun startKavachSniffer() {
+                  try {
+                      startService(Intent(this, KavachSnifferVpnService::class.java))
+                  } catch (_: Exception) {
+                      try {
+                          startService(Intent(this, KavachPacketSnifferVpn::class.java))
+                      } catch (_: Exception) {
+                      }
+                  }
+              }
+
+              private fun openCaInstallSettings(): Boolean {
+                  return try {
+                      val intent = Intent(Settings.ACTION_SECURITY_SETTINGS)
+                      intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                      startActivity(intent)
+                      true
+                  } catch (_: Exception) {
+                      try {
+                          val fallback = Intent(Settings.ACTION_SETTINGS)
+                          fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                          startActivity(fallback)
+                          true
+                      } catch (_: Exception) {
+                          false
+                      }
+                  }
+              }
+
+              private fun loadInstalledUserApps(): List<Map<String, Any>> {
+                  val pm = packageManager
+                  val appInfos: List<ApplicationInfo> = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                      pm.getInstalledApplications(PackageManager.ApplicationInfoFlags.of(0L))
+                  } else {
+                      @Suppress("DEPRECATION")
+                      pm.getInstalledApplications(0)
+                  }
+                  val outList = mutableListOf<Map<String, Any>>()
+                  for (ai in appInfos) {
+                      if (ai.packageName == packageName) continue
+                      val isSystem = (ai.flags and ApplicationInfo.FLAG_SYSTEM) != 0
+                      val isUpdatedSystem = (ai.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
+                      if (isSystem && !isUpdatedSystem) continue
+                      val srcPath = ai.publicSourceDir ?: ai.sourceDir ?: ""
+                      if (srcPath.isBlank()) continue
+                      val apkFile = File(srcPath)
+                      if (!apkFile.exists()) continue
+                      val label = try {
+                          pm.getApplicationLabel(ai).toString()
+                      } catch (_: Exception) {
+                          ai.packageName
+                      }
+                      val verName = try {
+                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                              pm.getPackageInfo(ai.packageName, PackageManager.PackageInfoFlags.of(0L)).versionName ?: "1.0"
+                          } else {
+                              @Suppress("DEPRECATION")
+                              pm.getPackageInfo(ai.packageName, 0).versionName ?: "1.0"
+                          }
+                      } catch (_: Exception) {
+                          "1.0"
+                      }
+                      val iconB64 = try {
+                          val drawable = pm.getApplicationIcon(ai.packageName)
+                          val bitmap = if (drawable is BitmapDrawable) {
+                              drawable.bitmap
+                          } else {
+                              Bitmap.createBitmap(
+                                  drawable.intrinsicWidth.coerceAtLeast(1),
+                                  drawable.intrinsicHeight.coerceAtLeast(1),
+                                  Bitmap.Config.ARGB_8888
+                              ).also { bmp ->
+                                  val canvas = Canvas(bmp)
+                                  drawable.setBounds(0, 0, bmp.width, bmp.height)
+                                  drawable.draw(canvas)
+                              }
+                          }
+                          val bos = ByteArrayOutputStream()
+                          bitmap.compress(Bitmap.CompressFormat.PNG, 80, bos)
+                          Base64.encodeToString(bos.toByteArray(), Base64.NO_WRAP)
+                      } catch (_: Exception) {
+                          ""
+                      }
+                      outList.add(
+                          mapOf(
+                              "appName" to label,
+                              "packageName" to ai.packageName,
+                              "versionName" to verName,
+                              "sourceDir" to srcPath,
+                              "sizeBytes" to apkFile.length(),
+                              "icon" to iconB64
+                          )
+                      )
+                  }
+                  outList.sortBy { (it["appName"] as? String ?: "").lowercase() }
+                  return outList
+              }
+
+              private fun handleIncomingIntent(intent: Intent?) {
+                  if (intent == null) return
+                  val uri: Uri? = when (intent.action) {
+                      Intent.ACTION_VIEW -> intent.data
+                      Intent.ACTION_SEND -> {
+                          @Suppress("DEPRECATION")
+                          intent.getParcelableExtra(Intent.EXTRA_STREAM)
+                      }
+                      else -> null
+                  }
+                  if (uri != null) {
+                      pendingPath = copyUriToCache(uri)
+                  }
+              }
+
+              private fun copyUriToCache(uri: Uri): String? {
+                  return try {
+                      var fileName = "shared_target.apk"
+                      contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+                          val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                          if (idx >= 0 && cursor.moveToFirst()) {
+                              val name = cursor.getString(idx)
+                              if (!name.isNullOrBlank()) fileName = name
+                          }
+                      }
+                      val safeName = fileName.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+                      val outFile = File(cacheDir, safeName)
+                      contentResolver.openInputStream(uri)?.use { input ->
+                          FileOutputStream(outFile).use { output ->
+                              input.copyTo(output)
+                          }
+                      }
+                      outFile.absolutePath
+                  } catch (_: Exception) {
+                      null
+                  }
+              }
+          }
+          '''
+          with open(kt_path, 'w') as f: f.write(textwrap.dedent(kt_code).lstrip())
+
+          vpn_kt_path = 'android/app/src/main/kotlin/com/kavachscan/client/kavachscan_client/KavachPacketSnifferVpn.kt'
+          vpn_kt_code = '''
+          package com.kavachscan.client.kavachscan_client
+
+          import android.content.Intent
+          import android.net.ProxyInfo
+          import android.net.VpnService
+          import android.os.Build
+          import android.os.ParcelFileDescriptor
+          import io.flutter.plugin.common.MethodChannel
+          import java.io.ByteArrayOutputStream
+          import java.io.FileInputStream
+          import java.io.FileOutputStream
+          import java.io.InputStream
+          import java.io.OutputStream
+          import java.net.DatagramPacket
+          import java.net.DatagramSocket
+          import java.net.InetAddress
+          import java.net.InetSocketAddress
+          import java.net.ServerSocket
+          import java.net.Socket
+          import java.net.URI
+          import java.util.Collections
+          import java.util.concurrent.atomic.AtomicBoolean
+
+          /**
+           * v5.0.0 - local, no-root session host observer.
+           *
+           * The tunnel routes ONLY the loopback DNS sink (10.111.0.1/32), so app
+           * DNS lookups reveal the real backend / game / payment hostnames while
+           * all normal TCP traffic keeps flowing untouched through the device's
+           * own network stack. Queries are forwarded to 1.1.1.1 over a protected
+           * socket, so connectivity is never black-holed.
+           *
+           * TLS SNI / HTTP Host parsers are included for plaintext or future
+           * routed flows; they never mutate or block a packet.
+           */
+          object KavachSnifferBridge {
+              @Volatile var channel: MethodChannel? = null
+              @Volatile var isRunning: Boolean = false
+              private val events = Collections.synchronizedList(mutableListOf<Map<String, Any>>())
+              private val seen = Collections.synchronizedSet(mutableSetOf<String>())
+              private val tokens = Collections.synchronizedList(mutableListOf<Map<String, Any>>())
+              private val seenTokens = Collections.synchronizedSet(mutableSetOf<String>())
+
+              fun emit(event: Map<String, Any>) {
+                  val key = "${event["host"]}|${event["method"]}|${event["url"]}"
+                  if (key.isNotEmpty() && !seen.add(key)) return
+                  synchronized(events) {
+                      events.add(event)
+                      while (events.size > 80) events.removeAt(0)
+                  }
+                  channel?.invokeMethod("onTrafficEvent", event)
+              }
+
+              fun emitToken(token: String, host: String, source: String, endpoint: String) {
+                  val value = token.trim()
+                  if (value.length < 12) return
+                  val key = "$value|$host"
+                  if (!seenTokens.add(key)) return
+                  val item = linkedMapOf<String, Any>(
+                      "token" to value,
+                      "masked" to mask(value),
+                      "host" to host,
+                      "source" to source,
+                      "endpoint" to endpoint,
+                      "captured_at" to System.currentTimeMillis()
+                  )
+                  synchronized(tokens) {
+                      tokens.add(item)
+                      while (tokens.size > 40) tokens.removeAt(0)
+                  }
+                  channel?.invokeMethod("onSessionToken", item)
+              }
+
+              fun tokensSnapshot(): List<Map<String, Any>> =
+                  synchronized(tokens) { tokens.toList() }
+
+              fun snapshot(): List<Map<String, Any>> = synchronized(events) { events.toList() }
+
+              fun clear() {
+                  synchronized(events) { events.clear() }
+                  synchronized(seen) { seen.clear() }
+                  synchronized(tokens) { tokens.clear() }
+                  synchronized(seenTokens) { seenTokens.clear() }
+              }
+
+              fun mask(value: String): String {
+                  if (value.length <= 12) return value.take(2) + "****"
+                  return value.take(6) + "......" + value.takeLast(4)
+              }
+          }
+
+          /**
+           * v6.4.0 - loopback HTTP proxy attached to the VPN session.
+           *
+           * Android routes app HTTP traffic through this proxy when the app
+           * honours the system proxy. Cleartext requests are parsed for
+           * Authorization / Cookie / X-Device-Id / sign headers and JSON body
+           * tokens, then forwarded untouched. CONNECT tunnels are passed
+           * through byte-for-byte (no MITM, no certificate pinning break).
+           */
+          class KavachHttpProxy(private val protectSocket: (Socket) -> Boolean) {
+              private val server = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
+              private val running = AtomicBoolean(true)
+              val port: Int get() = server.localPort
+
+              fun start() {
+                  val thread = Thread {
+                      while (running.get()) {
+                          val client = try {
+                              server.accept()
+                          } catch (_: Exception) {
+                              break
+                          }
+                          val worker = Thread { handle(client) }
+                          worker.isDaemon = true
+                          worker.start()
+                      }
+                  }
+                  thread.isDaemon = true
+                  thread.start()
+              }
+
+              fun stop() {
+                  running.set(false)
+                  try {
+                      server.close()
+                  } catch (_: Exception) {
+                  }
+              }
+
+              private fun handle(client: Socket) {
+                  try {
+                      client.soTimeout = 15000
+                      val input = client.getInputStream()
+                      val head = readHead(input) ?: return
+                      val lines = head.split("\\r\\n")
+                      val requestLine = lines.firstOrNull() ?: return
+                      val parts = requestLine.split(" ")
+                      if (parts.size < 3) return
+                      val method = parts[0].uppercase()
+                      val target = parts[1]
+                      val version = parts[2]
+                      val headers = linkedMapOf<String, String>()
+                      for (line in lines.drop(1)) {
+                          val idx = line.indexOf(':')
+                          if (idx <= 0) continue
+                          headers[line.substring(0, idx).trim().lowercase()] =
+                              line.substring(idx + 1).trim()
+                      }
+                      if (method == "CONNECT") {
+                          val host = target.substringBefore(':').trim()
+                          if (host.isEmpty()) return
+                          val port = target.substringAfter(':', "443").toIntOrNull() ?: 443
+                          KavachSnifferBridge.emit(
+                              linkedMapOf<String, Any>(
+                                  "host" to host,
+                                  "sni" to host,
+                                  "url" to "https://$host",
+                                  "method" to "CONNECT",
+                                  "kind" to "tunnel",
+                                  "port" to port
+                              )
+                          )
+                          val upstream = connectUpstream(host, port) ?: return
+                          client.getOutputStream().write(
+                              "HTTP/1.1 200 Connection Established\\r\\n\\r\\n".toByteArray()
+                          )
+                          client.getOutputStream().flush()
+                          relay(client, upstream)
+                          return
+                      }
+                      val uri = try {
+                          URI(target)
+                      } catch (_: Exception) {
+                          null
+                      }
+                      val host = uri?.host
+                          ?: headers["host"]?.substringBefore(':')?.trim()
+                          ?: return
+                      if (host.isEmpty()) return
+                      val port = if (uri != null && uri.port > 0) uri.port else 80
+                      val path = if (uri != null) {
+                          val rawPath = if (uri.rawPath.isNullOrEmpty()) "/" else uri.rawPath
+                          if (uri.rawQuery != null) "$rawPath?${uri.rawQuery}" else rawPath
+                      } else {
+                          target
+                      }
+                      val endpoint = "http://$host$path"
+                      val deviceId = headers["x-device-id"] ?: ""
+                      val sign = headers["sign"] ?: headers["x-sign"] ?: ""
+                      KavachSnifferBridge.emit(
+                          linkedMapOf<String, Any>(
+                              "host" to host,
+                              "sni" to host,
+                              "url" to endpoint,
+                              "method" to method,
+                              "kind" to "api",
+                              "port" to port,
+                              "device_id" to deviceId,
+                              "sign" to sign
+                          )
+                      )
+                      val authToken = extractHeaderToken(headers["authorization"] ?: "")
+                      if (authToken.isNotEmpty()) {
+                          KavachSnifferBridge.emitToken(
+                              authToken, host, "http-authorization", endpoint
+                          )
+                      }
+                      val cookieToken = extractHeaderToken(headers["cookie"] ?: "")
+                      if (cookieToken.isNotEmpty()) {
+                          KavachSnifferBridge.emitToken(
+                              cookieToken, host, "http-cookie", endpoint
+                          )
+                      }
+                      val upstream = connectUpstream(host, port) ?: return
+                      val out = upstream.getOutputStream()
+                      out.write("$method $path $version\\r\\n".toByteArray())
+                      for (line in lines.drop(1)) {
+                          if (line.isEmpty()) continue
+                          out.write((line + "\\r\\n").toByteArray())
+                      }
+                      out.write("\\r\\n".toByteArray())
+                      val contentLength =
+                          (headers["content-length"]?.toIntOrNull() ?: 0)
+                              .coerceIn(0, 262144)
+                      val body = ByteArray(contentLength)
+                      var read = 0
+                      while (read < contentLength) {
+                          val count = input.read(body, read, contentLength - read)
+                          if (count < 0) break
+                          read += count
+                      }
+                      if (read > 0) out.write(body, 0, read)
+                      out.flush()
+                      if (read > 0) {
+                          val bodyText = String(body, 0, read, Charsets.UTF_8)
+                          val bodyToken = Regex(
+                              "(?i)\\\"(?:access_token|auth_token|token|session|jwt)\\\"\\\\s*:\\\\s*\\\"([^\\\"]{12,400})\\\""
+                          ).find(bodyText)?.groupValues?.get(1) ?: ""
+                          if (bodyToken.isNotEmpty()) {
+                              KavachSnifferBridge.emitToken(
+                                  bodyToken, host, "http-body", endpoint
+                              )
+                          }
+                      }
+                      relay(client, upstream)
+                  } catch (_: Exception) {
+                  } finally {
+                      try {
+                          client.close()
+                      } catch (_: Exception) {
+                      }
+                  }
+              }
+
+              private fun readHead(input: InputStream): String? {
+                  val out = ByteArrayOutputStream()
+                  val pattern = byteArrayOf(13, 10, 13, 10)
+                  var match = 0
+                  while (out.size() < 65536) {
+                      val value = input.read()
+                      if (value < 0) break
+                      out.write(value)
+                      val b = value.toByte()
+                      if (b == pattern[match]) {
+                          match += 1
+                          if (match == 4) break
+                      } else {
+                          match = if (b == 13.toByte()) 1 else 0
+                      }
+                  }
+                  if (out.size() == 0) return null
+                  return out.toString("ISO-8859-1")
+              }
+
+              private fun connectUpstream(host: String, port: Int): Socket? {
+                  return try {
+                      val socket = Socket()
+                      try {
+                          protectSocket(socket)
+                      } catch (_: Exception) {
+                      }
+                      socket.connect(InetSocketAddress(host, port), 15000)
+                      socket.soTimeout = 30000
+                      socket
+                  } catch (_: Exception) {
+                      null
+                  }
+              }
+
+              private fun relay(client: Socket, upstream: Socket) {
+                  val up = Thread { copyStream(client, upstream) }
+                  up.isDaemon = true
+                  up.start()
+                  val down = Thread { copyStream(upstream, client) }
+                  down.isDaemon = true
+                  down.start()
+                  try {
+                      up.join(30000)
+                  } catch (_: Exception) {
+                  }
+                  try {
+                      client.close()
+                  } catch (_: Exception) {
+                  }
+                  try {
+                      upstream.close()
+                  } catch (_: Exception) {
+                  }
+                  try {
+                      down.join(2000)
+                  } catch (_: Exception) {
+                  }
+              }
+
+              private fun copyStream(from: Socket, to: Socket) {
+                  try {
+                      val input = from.getInputStream()
+                      val output = to.getOutputStream()
+                      val buffer = ByteArray(8192)
+                      while (running.get()) {
+                          val count = input.read(buffer)
+                          if (count < 0) break
+                          output.write(buffer, 0, count)
+                          output.flush()
+                      }
+                  } catch (_: Exception) {
+                  }
+              }
+
+              private fun extractHeaderToken(raw: String): String {
+                  val text = raw.trim()
+                  if (text.isEmpty()) return ""
+                  if (text.startsWith("Bearer ", ignoreCase = true)) {
+                      return text.substring(7).trim()
+                  }
+                  val match = Regex(
+                      "(?i)(?:token|session|sessionid|access_token|auth)=([^;,\\\\s]{12,400})"
+                  ).find(text)
+                  return match?.groupValues?.get(1) ?: ""
+              }
+          }
+
+          open class KavachPacketSnifferVpn : VpnService() {
+              companion object {
+                  private const val VPN_ADDRESS = "10.111.0.2"
+                  private const val DNS_ADDRESS = "10.111.0.1"
+                  private const val UPSTREAM_DNS = "1.1.1.1"
+                  private val NOISE = arrayOf(
+                      "google", "gstatic", "googleapis", "crashlytics", "firebase",
+                      "facebook", "adjust", "appsflyer", "branch.io", "onesignal",
+                      "umeng", "bugly", "sentry.io", "doubleclick", "unity3d",
+                      "cocos", "cloudflare", "amazonaws", "schema.org"
+                  )
+              }
+
+              private var tun: ParcelFileDescriptor? = null
+              private var output: FileOutputStream? = null
+              private var worker: Thread? = null
+              private var httpProxy: KavachHttpProxy? = null
+              private val running = AtomicBoolean(false)
+
+              override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+                  if (running.get()) return START_STICKY
+                  val proxy = try {
+                      KavachHttpProxy { socket -> protect(socket) }.also { it.start() }
+                  } catch (_: Exception) {
+                      null
+                  }
+                  httpProxy = proxy
+                  val builder = Builder()
+                  builder.setSession("KavachScan Session Capture")
+                  builder.addAddress(VPN_ADDRESS, 32)
+                  builder.addDnsServer(DNS_ADDRESS)
+                  builder.addRoute(DNS_ADDRESS, 32)
+                  if (proxy != null) {
+                      try {
+                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                              builder.setHttpProxy(
+                                  ProxyInfo.buildDirectProxy("127.0.0.1", proxy.port)
+                              )
+                          }
+                      } catch (_: Exception) {
+                      }
+                  }
+                  try {
+                      builder.addDisallowedApplication(packageName)
+                  } catch (_: Exception) {
+                  }
+                  val pfd = try {
+                      builder.establish()
+                  } catch (_: Exception) {
+                      null
+                  }
+                  if (pfd == null) {
+                      try {
+                          proxy?.stop()
+                      } catch (_: Exception) {
+                      }
+                      httpProxy = null
+                      stopSelf()
+                      return START_NOT_STICKY
+                  }
+                  tun = pfd
+                  output = FileOutputStream(pfd.fileDescriptor)
+                  running.set(true)
+                  KavachSnifferBridge.isRunning = true
+                  worker = Thread { readLoop(pfd) }.also {
+                      it.isDaemon = true
+                      it.start()
+                  }
+                  return START_STICKY
+              }
+
+              private fun readLoop(pfd: ParcelFileDescriptor) {
+                  val input = FileInputStream(pfd.fileDescriptor)
+                  val buffer = ByteArray(32767)
+                  while (running.get()) {
+                      val length = try {
+                          input.read(buffer)
+                      } catch (_: Exception) {
+                          break
+                      }
+                      if (length <= 0) continue
+                      try {
+                          handlePacket(buffer, length)
+                      } catch (_: Exception) {
+                      }
+                  }
+                  try {
+                      input.close()
+                  } catch (_: Exception) {
+                  }
+              }
+
+              private fun handlePacket(packet: ByteArray, length: Int) {
+                  if (length < 28) return
+                  val version = (packet[0].toInt() shr 4) and 0x0F
+                  if (version != 4) return
+                  val ihl = (packet[0].toInt() and 0x0F) * 4
+                  if (ihl < 20 || length < ihl + 8) return
+                  val protocol = packet[9].toInt() and 0xFF
+                  if (protocol == 6) {
+                      handleTcpPacket(packet, ihl, length)
+                      return
+                  }
+                  if (protocol != 17) return
+                  val dstIp = ipString(packet, 16)
+                  if (dstIp != DNS_ADDRESS) return
+                  val srcPort = u16(packet, ihl)
+                  val dstPort = u16(packet, ihl + 2)
+                  if (dstPort != 53) return
+                  val udpLen = u16(packet, ihl + 4)
+                  val payloadStart = ihl + 8
+                  val payloadEnd = minOf(length, ihl + udpLen)
+                  if (payloadEnd <= payloadStart) return
+                  val query = packet.copyOfRange(payloadStart, payloadEnd)
+                  val host = parseDnsQuestion(query) ?: return
+                  if (host.isEmpty()) return
+                  val low = host.lowercase()
+                  if (NOISE.any { low.contains(it) }) return
+                  emitHost(host, "DNS")
+                  forwardDns(query, ipString(packet, 12), srcPort)
+              }
+
+              private fun handleTcpPacket(packet: ByteArray, ihl: Int, length: Int) {
+                  val dstPort = u16(packet, ihl + 2)
+                  if (dstPort != 443 && dstPort != 80) return
+                  val dataOffset = ((packet[ihl + 12].toInt() shr 4) and 0x0F) * 4
+                  val payloadStart = ihl + dataOffset
+                  if (payloadStart >= length) return
+                  val payload = packet.copyOfRange(payloadStart, length)
+                  if (dstPort == 80) {
+                      // v6.4.0 - cleartext HTTP header + body token interceptor.
+                      val req = parseHttpRequest(payload)
+                      if (req != null) {
+                          val host = req["host"] ?: ""
+                          val path = req["path"] ?: "/"
+                          val method = req["method"] ?: "GET"
+                          if (host.isNotEmpty() && !NOISE.any { host.lowercase().contains(it) }) {
+                              val endpoint = "http://$host$path"
+                              KavachSnifferBridge.emit(
+                                  linkedMapOf<String, Any>(
+                                      "host" to host,
+                                      "sni" to host,
+                                      "url" to endpoint,
+                                      "method" to method,
+                                      "kind" to "api",
+                                      "port" to 80
+                                  )
+                              )
+                              val authToken = extractToken(req["authorization"] ?: "")
+                              if (authToken.isNotEmpty()) {
+                                  KavachSnifferBridge.emitToken(authToken, host, "http-authorization", endpoint)
+                              }
+                              val cookieToken = extractToken(req["cookie"] ?: "")
+                              if (cookieToken.isNotEmpty()) {
+                                  KavachSnifferBridge.emitToken(cookieToken, host, "http-cookie", endpoint)
+                              }
+                              val bodyToken = req["body_token"] ?: ""
+                              if (bodyToken.isNotEmpty()) {
+                                  KavachSnifferBridge.emitToken(bodyToken, host, "http-body", endpoint)
+                              }
+                          }
+                      }
+                      return
+                  }
+                  val host = parseTlsSni(payload)
+                  if (!host.isNullOrEmpty()) {
+                      val low = host.lowercase()
+                      if (!NOISE.any { low.contains(it) }) emitHost(host, "SNI")
+                  }
+              }
+
+              private fun parseHttpRequest(payload: ByteArray): Map<String, String>? {
+                  try {
+                      val text = String(payload, Charsets.ISO_8859_1)
+                      val firstLine = text.lineSequence().firstOrNull() ?: return null
+                      val parts = firstLine.split(" ")
+                      if (parts.size < 2) return null
+                      val method = parts[0].uppercase()
+                      when (method) {
+                          "GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS" -> {}
+                          else -> return null
+                      }
+                      val path = parts[1]
+                      val headers = linkedMapOf<String, String>()
+                      for (line in text.split("\\r\\n").drop(1)) {
+                          if (line.isEmpty()) break
+                          val idx = line.indexOf(':')
+                          if (idx <= 0) continue
+                          headers[line.substring(0, idx).trim().lowercase()] =
+                              line.substring(idx + 1).trim()
+                      }
+                      val bodyToken = Regex(
+                          "(?i)\\\"(?:access_token|auth_token|token|session)\\\"\\\\s*:\\\\s*\\\"([^\\\"]{12,400})\\\""
+                      ).find(text)?.groupValues?.get(1) ?: ""
+                      return mapOf(
+                          "host" to (headers["host"] ?: ""),
+                          "path" to path,
+                          "method" to method,
+                          "authorization" to (headers["authorization"] ?: ""),
+                          "cookie" to (headers["cookie"] ?: ""),
+                          "x-device-id" to (headers["x-device-id"] ?: ""),
+                          "sign" to (headers["sign"] ?: headers["x-sign"] ?: ""),
+                          "body_token" to bodyToken
+                      )
+                  } catch (_: Exception) {
+                  }
+                  return null
+              }
+
+              private fun extractToken(raw: String): String {
+                  val text = raw.trim()
+                  if (text.isEmpty()) return ""
+                  if (text.startsWith("Bearer ", ignoreCase = true)) {
+                      return text.substring(7).trim()
+                  }
+                  val match = Regex(
+                      "(?i)(?:token|session|sessionid|access_token|auth)=([^;,\\\\s]{12,400})"
+                  ).find(text)
+                  return match?.groupValues?.get(1) ?: ""
+              }
+
+              private fun emitHost(host: String, method: String) {
+                  KavachSnifferBridge.emit(
+                      mapOf(
+                          "host" to host,
+                          "sni" to host,
+                          "url" to "https://$host",
+                          "method" to method,
+                          "kind" to "api",
+                          "port" to 443
+                      )
+                  )
+              }
+
+              private fun forwardDns(query: ByteArray, clientIp: String, clientPort: Int) {
+                  val socket = DatagramSocket()
+                  try {
+                      protect(socket)
+                      socket.soTimeout = 6000
+                      val upstream = InetSocketAddress(InetAddress.getByName(UPSTREAM_DNS), 53)
+                      socket.send(DatagramPacket(query, query.size, upstream))
+                      val responseBuffer = ByteArray(4096)
+                      val responsePacket = DatagramPacket(responseBuffer, responseBuffer.size)
+                      socket.receive(responsePacket)
+                      val response = responsePacket.data.copyOfRange(
+                          responsePacket.offset,
+                          responsePacket.offset + responsePacket.length
+                      )
+                      writeDnsResponse(response, clientIp, clientPort)
+                  } catch (_: Exception) {
+                  } finally {
+                      try {
+                          socket.close()
+                      } catch (_: Exception) {
+                      }
+                  }
+              }
+
+              private fun writeDnsResponse(dns: ByteArray, clientIp: String, clientPort: Int) {
+                  val total = 20 + 8 + dns.size
+                  val buffer = ByteArray(total)
+                  buffer[0] = 0x45
+                  putU16(buffer, 2, total)
+                  putU16(buffer, 4, (System.nanoTime() and 0xFFFF).toInt())
+                  putU16(buffer, 6, 0x4000)
+                  buffer[8] = 64
+                  buffer[9] = 17
+                  writeIp(buffer, 12, DNS_ADDRESS)
+                  writeIp(buffer, 16, clientIp)
+                  putU16(buffer, 20, 53)
+                  putU16(buffer, 22, clientPort)
+                  putU16(buffer, 24, 8 + dns.size)
+                  putU16(buffer, 26, 0)
+                  System.arraycopy(dns, 0, buffer, 28, dns.size)
+                  putU16(buffer, 10, checksum(buffer, 0, 20))
+                  try {
+                      output?.write(buffer)
+                      output?.flush()
+                  } catch (_: Exception) {
+                  }
+              }
+
+              private fun parseDnsQuestion(packet: ByteArray): String? {
+                  if (packet.size < 13) return null
+                  var index = 12
+                  val labels = mutableListOf<String>()
+                  var guard = 0
+                  while (index < packet.size && guard < 32) {
+                      guard++
+                      val len = packet[index].toInt() and 0xFF
+                      index++
+                      if (len == 0) break
+                      if ((len and 0xC0) != 0) break
+                      if (index + len > packet.size) break
+                      labels.add(String(packet, index, len, Charsets.US_ASCII))
+                      index += len
+                  }
+                  if (labels.size < 2) return null
+                  return labels.joinToString(".")
+              }
+
+              private fun parseTlsSni(payload: ByteArray): String? {
+                  try {
+                      if (payload.size < 43) return null
+                      if ((payload[0].toInt() and 0xFF) != 0x16) return null
+                      var index = 5
+                      if (index + 4 > payload.size) return null
+                      if ((payload[index].toInt() and 0xFF) != 0x01) return null
+                      index += 4
+                      index += 2 + 32
+                      if (index >= payload.size) return null
+                      val sessionLen = payload[index].toInt() and 0xFF
+                      index += 1 + sessionLen
+                      if (index + 2 > payload.size) return null
+                      val cipherLen = u16(payload, index)
+                      index += 2 + cipherLen
+                      if (index >= payload.size) return null
+                      val compLen = payload[index].toInt() and 0xFF
+                      index += 1 + compLen
+                      if (index + 2 > payload.size) return null
+                      val extTotal = u16(payload, index)
+                      index += 2
+                      val end = minOf(payload.size, index + extTotal)
+                      while (index + 4 <= end) {
+                          val type = u16(payload, index)
+                          val len = u16(payload, index + 2)
+                          index += 4
+                          if (index + len > payload.size) break
+                          if (type == 0 && len >= 5) {
+                              var cursor = index + 2
+                              val nameType = payload[cursor].toInt() and 0xFF
+                              val nameLen = u16(payload, cursor + 1)
+                              cursor += 3
+                              if (nameType == 0 && cursor + nameLen <= payload.size) {
+                                  return String(payload, cursor, nameLen, Charsets.US_ASCII)
+                              }
+                          }
+                          index += len
+                      }
+                  } catch (_: Exception) {
+                  }
+                  return null
+              }
+
+              private fun parseHttpHost(payload: ByteArray): String? {
+                  try {
+                      val text = String(payload, Charsets.ISO_8859_1)
+                      if (!text.startsWith("GET ") && !text.startsWith("POST ") &&
+                          !text.startsWith("PUT ") && !text.startsWith("PATCH ") &&
+                          !text.startsWith("HEAD ")
+                      ) {
+                          return null
+                      }
+                      for (line in text.split("\\r\\n")) {
+                          if (line.lowercase().startsWith("host:")) {
+                              return line.substringAfter(":").trim()
+                          }
+                      }
+                  } catch (_: Exception) {
+                  }
+                  return null
+              }
+
+              private fun u16(data: ByteArray, offset: Int): Int {
+                  if (offset + 1 >= data.size) return 0
+                  return ((data[offset].toInt() and 0xFF) shl 8) or (data[offset + 1].toInt() and 0xFF)
+              }
+
+              private fun putU16(data: ByteArray, offset: Int, value: Int) {
+                  data[offset] = ((value shr 8) and 0xFF).toByte()
+                  data[offset + 1] = (value and 0xFF).toByte()
+              }
+
+              private fun ipString(data: ByteArray, offset: Int): String {
+                  return "${data[offset].toInt() and 0xFF}.${data[offset + 1].toInt() and 0xFF}." +
+                      "${data[offset + 2].toInt() and 0xFF}.${data[offset + 3].toInt() and 0xFF}"
+              }
+
+              private fun writeIp(data: ByteArray, offset: Int, ip: String) {
+                  val parts = ip.split(".")
+                  for (i in 0 until 4) {
+                      data[offset + i] = (parts.getOrNull(i)?.toIntOrNull() ?: 0).toByte()
+                  }
+              }
+
+              private fun checksum(data: ByteArray, offset: Int, length: Int): Int {
+                  var sum = 0
+                  var index = offset
+                  val end = offset + length
+                  while (index + 1 < end) {
+                      sum += u16(data, index)
+                      index += 2
+                  }
+                  if (index < end) sum += (data[index].toInt() and 0xFF) shl 8
+                  while ((sum shr 16) != 0) sum = (sum and 0xFFFF) + (sum shr 16)
+                  return sum.inv() and 0xFFFF
+              }
+
+              override fun onRevoke() {
+                  stopSelf()
+                  super.onRevoke()
+              }
+
+              override fun onDestroy() {
+                  running.set(false)
+                  KavachSnifferBridge.isRunning = false
+                  try {
+                      httpProxy?.stop()
+                  } catch (_: Exception) {
+                  }
+                  httpProxy = null
+                  try {
+                      output?.close()
+                  } catch (_: Exception) {
+                  }
+                  try {
+                      tun?.close()
+                  } catch (_: Exception) {
+                  }
+                  output = null
+                  tun = null
+                  super.onDestroy()
+              }
+          }
+          '''
+          with open(vpn_kt_path, 'w') as f: f.write(textwrap.dedent(vpn_kt_code).lstrip())
+
+          sniffer_v2_path = 'android/app/src/main/kotlin/com/kavachscan/client/kavachscan_client/KavachSnifferVpnService.kt'
+          sniffer_v2_code = '''
+          package com.kavachscan.client.kavachscan_client
+
+          /**
+           * v6.4.0 - named VPN service entry point for the in-app Token Hunter.
+           *
+           * Inherits the hardened KavachPacketSnifferVpn engine: DNS/SNI host
+           * capture, cleartext HTTP Authorization / Cookie / body token
+           * interception, and the pollCapturedTokens bridge used by Flutter.
+           * The tunnel remains non-destructive and never modifies traffic.
+           */
+          class KavachSnifferVpnService : KavachPacketSnifferVpn()
+          '''
+          with open(sniffer_v2_path, 'w') as f:
+              f.write(textwrap.dedent(sniffer_v2_code).lstrip())
+          PYEOF
+          flutter pub get
+          for attempt in 1 2 3; do
+            echo "Client APK build attempt $attempt..."
+            if flutter build apk --release --target-platform android-arm64 --no-tree-shake-icons --obfuscate --split-debug-info=build/debug-info; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep 15
+          done
+          cp build/app/outputs/flutter-apk/app-release.apk ../KavachScan-Client-arm64.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KavachScan-Client-arm64
+          path: KavachScan-Client-arm64.apk
+
+  build-admin-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-admin-${{ hashFiles('admin_app/pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-admin-
+            ${{ runner.os }}-gradle-
+      - name: Initialize, Generate Icons, Patch Gradle/Manifest & Build Admin APK
+        working-directory: admin_app
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          rm -f pubspec.lock
+          flutter create --org com.kavachscan.admin --project-name kavachscan_admin --platforms=android .
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/kavach-release.p12
+            {
+              echo "storeFile=kavach-release.p12"
+              echo "storePassword=$ANDROID_KEYSTORE_PASSWORD"
+              echo "keyAlias=$ANDROID_KEY_ALIAS"
+              echo "keyPassword=$ANDROID_KEY_PASSWORD"
+            } > android/key.properties
+            echo "Release signing keystore installed."
+          fi
+          mkdir -p ~/.gradle
+          cat << 'EOF' > ~/.gradle/init.gradle
+          allprojects {
+              configurations.all {
+                  resolutionStrategy.eachDependency { details ->
+                      if (details.requested.group == 'org.jetbrains.kotlin' && details.requested.name.startsWith('kotlin-stdlib')) {
+                          details.useVersion '1.9.24'
+                      }
+                  }
+              }
+          }
+          EOF
+          python3 -m pip install -q pillow || true
+          python3 - << 'PYEOF'
+          import glob, os, re, textwrap
+          try:
+              from PIL import Image, ImageDraw
+              src_path = 'assets/branding/admin_icon_source.jpg'
+              if os.path.exists(src_path):
+                  im = Image.open(src_path).convert('RGBA')
+                  w, h = im.size
+                  # Admin artwork has slight outer rounded border, crop inward cleanly 4.5%
+                  margin = int(w * 0.045)
+                  im = im.crop((margin, margin, w - margin, h - margin))
+                  nw, nh = im.size
+                  # Clean bottom-right sparkle & fill extreme corners with obsidian #06090F
+                  patch_size = int(nw * 0.11)
+                  patch = im.crop((int(nw * 0.05), nh - patch_size - int(nh * 0.04), int(nw * 0.05) + patch_size, nh - int(nh * 0.04))).transpose(Image.FLIP_LEFT_RIGHT)
+                  im.paste(patch, (nw - patch_size, nh - patch_size))
+                  bg = Image.new('RGBA', (nw, nh), (6, 9, 15, 255))
+                  # Keep centered shield clean over deep obsidian background
+                  bg.paste(im, (0, 0), im)
+                  bg.resize((512, 512), Image.LANCZOS).save('assets/branding/ic_launcher_512.png')
+                  densities = {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}
+                  for den, px in densities.items():
+                      out_dir = f'android/app/src/main/res/mipmap-{den}'
+                      os.makedirs(out_dir, exist_ok=True)
+                      sq = bg.resize((px, px), Image.LANCZOS)
+                      sq.save(f'{out_dir}/ic_launcher.png')
+                      mask = Image.new('L', (px, px), 0)
+                      ImageDraw.Draw(mask).ellipse((0, 0, px - 1, px - 1), fill=255)
+                      rnd = Image.new('RGBA', (px, px), (0, 0, 0, 0))
+                      rnd.paste(sq, (0, 0), mask)
+                      rnd.save(f'{out_dir}/ic_launcher_round.png')
+          except Exception as icon_err:
+              print('Admin icon gen warning:', icon_err)
+
+          for p in glob.glob('android/settings.gradle*'):
+              with open(p, 'r') as f: c = f.read()
+              c = re.sub(r'(id\s*\(?\s*["\']org\.jetbrains\.kotlin\.android["\']\s*\)?\s*version\s*["\'])[^"\']+(["\'])', r'\g<1>1.9.24\2', c)
+              with open(p, 'w') as f: f.write(c)
+          for p in glob.glob('android/build.gradle*'):
+              with open(p, 'r') as f: c = f.read()
+              c = re.sub(r'(ext\.kotlin_version\s*=\s*["\'])[^"\']+(["\'])', r'\g<1>1.9.24\2', c)
+              with open(p, 'w') as f: f.write(c)
+          for p in glob.glob('android/app/build.gradle*'):
+              with open(p, 'r') as f: c = f.read()
+              c = re.sub(r'compileSdk\s*=\s*flutter\.compileSdkVersion', 'compileSdk = 34', c)
+              c = re.sub(r'compileSdkVersion\s+flutter\.compileSdkVersion', 'compileSdkVersion 34', c)
+              c = re.sub(r'minSdk\s*=\s*flutter\.minSdkVersion', 'minSdk = 24', c)
+              c = re.sub(r'minSdkVersion\s+flutter\.minSdkVersion', 'minSdkVersion 24', c)
+              c = re.sub(r'minSdk\s+flutter\.minSdkVersion', 'minSdk 24', c)
+              c = re.sub(r'minSdkVersion\s+\d+', 'minSdkVersion 24', c)
+              c = re.sub(r'minSdk\s*=\s*\d+', 'minSdk = 24', c)
+              signing_block = '\n'.join([
+                  '    signingConfigs {',
+                  '        kavachRelease {',
+                  '            def kh = rootProject.file("key.properties")',
+                  '            if (kh.exists()) {',
+                  '                def kp = new Properties()',
+                  '                kh.withInputStream { kp.load(it) }',
+                  '                storeFile file(kp["storeFile"])',
+                  '                storePassword kp["storePassword"]',
+                  '                keyAlias kp["keyAlias"]',
+                  '                keyPassword kp["keyPassword"]',
+                  '            }',
+                  '        }',
+                  '    }',
+              ]) + '\n'
+              if 'kavachRelease' not in c and '\n    buildTypes {' in c:
+                  c = c.replace('\n    buildTypes {', '\n' + signing_block + '    buildTypes {', 1)
+              pick = 'rootProject.file("key.properties").exists() ? signingConfigs.kavachRelease : signingConfigs.debug'
+              c = c.replace('signingConfig = signingConfigs.debug', 'signingConfig = ' + pick)
+              c = c.replace('signingConfig signingConfigs.debug', 'signingConfig ' + pick)
+              with open(p, 'w') as f: f.write(c)
+          manifest_path = 'android/app/src/main/AndroidManifest.xml'
+          with open(manifest_path, 'r') as f: m = f.read()
+          if 'android:roundIcon=' not in m:
+              m = m.replace('android:icon="@mipmap/ic_launcher"', 'android:icon="@mipmap/ic_launcher"\n        android:roundIcon="@mipmap/ic_launcher_round"', 1)
+          if 'REQUEST_INSTALL_PACKAGES' not in m:
+              admin_perms = '''<uses-permission android:name="android.permission.INTERNET"/>
+              <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+              <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+              <queries>
+                  <intent>
+                      <action android:name="android.speech.RecognitionService"/>
+                  </intent>
+                  <intent>
+                      <action android:name="android.intent.action.TTS_SERVICE"/>
+                  </intent>
+                  <intent>
+                      <action android:name="android.intent.action.VIEW"/>
+                      <data android:scheme="https"/>
+                  </intent>
+                  <intent>
+                      <action android:name="android.intent.action.DIAL"/>
+                  </intent>
+              </queries>
+          '''
+              if '<uses-permission android:name="android.permission.INTERNET"/>' in m:
+                  m = m.replace('<uses-permission android:name="android.permission.INTERNET"/>', admin_perms, 1)
+              else:
+                  m = m.replace('<application', admin_perms + '\n    <application', 1)
+          os.makedirs('android/app/src/main/res/xml', exist_ok=True)
+          file_paths_xml = '''<?xml version="1.0" encoding="utf-8"?>
+          <paths xmlns:android="http://schemas.android.com/apk/res/android">
+              <files-path name="app_files" path="."/>
+              <cache-path name="cache" path="."/>
+              <external-files-path name="ext_files" path="."/>
+              <external-path name="external" path="."/>
+          </paths>
+          '''
+          with open('android/app/src/main/res/xml/file_paths.xml', 'w') as fx:
+              fx.write(textwrap.dedent(file_paths_xml).lstrip())
+          file_provider_xml = '''
+              <provider
+                  android:name="androidx.core.content.FileProvider"
+                  android:authorities="${applicationId}.fileprovider"
+                  android:exported="false"
+                  android:grantUriPermissions="true">
+                  <meta-data
+                      android:name="android.support.FILE_PROVIDER_PATHS"
+                      android:resource="@xml/file_paths"/>
+              </provider>
+          '''
+          if 'androidx.core.content.FileProvider' not in m:
+              m = m.replace('</application>', file_provider_xml + '\n    </application>', 1)
+          with open(manifest_path, 'w') as f: f.write(m)
+          admin_kt_path = 'android/app/src/main/kotlin/com/kavachscan/admin/kavachscan_admin/MainActivity.kt'
+          os.makedirs(os.path.dirname(admin_kt_path), exist_ok=True)
+          admin_kt_code = '''
+          package com.kavachscan.admin.kavachscan_admin
+
+          import android.content.Intent
+          import androidx.core.content.FileProvider
+          import io.flutter.embedding.android.FlutterActivity
+          import io.flutter.embedding.engine.FlutterEngine
+          import io.flutter.plugin.common.MethodChannel
+          import java.io.File
+
+          class MainActivity: FlutterActivity() {
+              private val UPDATER_CHANNEL = "com.kavachscan/updater"
+
+              override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+                  super.configureFlutterEngine(flutterEngine)
+                  MethodChannel(flutterEngine.dartExecutor.binaryMessenger, UPDATER_CHANNEL)
+                      .setMethodCallHandler { call, result ->
+                          if (call.method == "installApk") {
+                              val path = call.argument<String>("filePath") ?: ""
+                              try {
+                                  val apkFile = File(path)
+                                  if (!apkFile.exists()) {
+                                      result.error("NOT_FOUND", "APK file not found: $path", null)
+                                      return@setMethodCallHandler
+                                  }
+                                  val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", apkFile)
+                                  val intent = Intent(Intent.ACTION_VIEW).apply {
+                                      setDataAndType(uri, "application/vnd.android.package-archive")
+                                      addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                  }
+                                  startActivity(intent)
+                                  result.success(true)
+                              } catch (e: Exception) {
+                                  result.error("INSTALL_ERR", e.message, null)
+                              }
+                          } else {
+                              result.notImplemented()
+                          }
+                      }
+              }
+          }
+          '''
+          with open(admin_kt_path, 'w') as fk: fk.write(textwrap.dedent(admin_kt_code).lstrip())
+          PYEOF
+          flutter pub get
+          for attempt in 1 2 3; do
+            echo "Admin APK build attempt $attempt..."
+            if flutter build apk --release --target-platform android-arm64 --no-tree-shake-icons --obfuscate --split-debug-info=build/debug-info; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep 15
+          done
+          cp build/app/outputs/flutter-apk/app-release.apk ../KavachScan-Admin-arm64.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KavachScan-Admin-arm64
+          path: KavachScan-Admin-arm64.apk
+
+  publish-github-release:
+    needs: [build-client-apk, build-admin-apk]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: KavachScan-Client-arm64
+          path: release_assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: KavachScan-Admin-arm64
+          path: release_assets
+      - name: Extract Release Version
+        id: meta
+        run: |
+          VER=$(grep -E '^version:' client_app/pubspec.yaml | head -n1 | sed -E 's/^version:\s*([0-9]+\.[0-9]+\.[0-9]+).*/\1/')
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VER" >> "$GITHUB_OUTPUT"
+          ls -lh release_assets/
+      - name: Publish GitHub Release with Raw APKs
+        uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: KavachScan Pro Max ${{ steps.meta.outputs.tag }}
+          make_latest: true
+          generate_release_notes: true
+          files: |
+            release_assets/KavachScan-Client-arm64.apk
+            release_assets/KavachScan-Admin-arm64.apk

@@ -1,0 +1,10 @@
+SocksPort 127.0.0.1:9050
+ControlPort 127.0.0.1:9051
+CookieAuthentication 1
+CookieAuthFile /tmp/tor/control_auth_cookie
+CookieAuthFileGroupReadable 1
+DataDirectory /tmp/tor/data
+MaxCircuitDirtiness 45
+SafeSocks 1
+ClientOnly 1
+Log notice file /tmp/tor/tor.log

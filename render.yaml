@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: kavachscan-pro-api
+    env: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/health
