@@ -1,7 +1,26 @@
+# Render Blueprint for KavachScan Pro V2 (no Railway required).
+# Deploy: push to GitHub -> Render Dashboard -> New -> Blueprint -> select repo.
 services:
   - type: web
-    name: kavachscan-pro-api
-    env: docker
-    rootDir: backend
+    name: kavachscan-pro-v2
+    runtime: docker
     plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_VERSION
+        value: 7.1.0
+      - key: ALLOWED_CORS_ORIGINS
+        value: "*"
+      - key: WARROOM_MAX_JOBS
+        value: "8"
+      - key: WARROOM_MAX_EVENTS
+        value: "4000"
+      - key: DB_PATH
+        value: kavachscan.db
+      # Optional: set the admin PIN in the Render dashboard, never in git.
+      - key: ADMIN_PIN
+        sync: false

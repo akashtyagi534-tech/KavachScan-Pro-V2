@@ -21,7 +21,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 from pydantic import BaseModel
 
-from admin_web import render_control_panel_html
 from scanner.admin_blueprint_gen import generate_apk_admin_blueprint
 from scanner.apk_obb_analyzer import analyze_archive_bundle_detailed
 from scanner.auto_deep_engine import (
@@ -65,7 +64,8 @@ from scanner.one_click_agent import (
     run_one_click_deep_audit,
 )
 from scanner.auto_heal import generate_auto_heal_patch
-from scanner.pdf_reporter import generate_executive_pdf
+from scanner.pdf_reporter import generate_executive_pdf, generate_war_room_pdf
+from hacktool_engine.warroom import agent_roster, warroom_engine
 from scanner.watchtower import (
     diff_findings,
     exposed_alerts,
@@ -150,7 +150,7 @@ from scanner.voice_ai import (
 from scanner.web_auditor import audit_website_detailed, inspect_tls_cert, is_public_target, normalize_url
 from scanner.secrets_engine import mask_secret
 
-APP_VERSION = "7.0.0"
+APP_VERSION = "7.1.0"
 
 app = FastAPI(
     title="KavachScan Pro Max Cyber-Audit & Defense API",
@@ -292,7 +292,7 @@ async def security_headers_and_rate_limit(request: Request, call_next):
     return resp
 
 
-_DEFAULT_CORS = "https://kavachscan-pro-api-production.up.railway.app"
+_DEFAULT_CORS = "*"
 ALLOWED_ORIGINS = [
     o.strip()
     for o in os.environ.get("ALLOWED_CORS_ORIGINS", _DEFAULT_CORS).split(",")
@@ -1662,8 +1662,8 @@ async def _fetch_cached_release_meta() -> dict:
 
     latest_version = env_ver or APP_VERSION
     release_notes = (
-        f"KavachScan Pro Max v{APP_VERSION}: PIN-Locked Web Admin Control Panel (/control-panel), "
-        "APK-to-Admin EOF Prompt Generator, Burp HTTP Repeater & MITM Traffic Lab."
+        f"KavachScan Pro V2 v{APP_VERSION}: 11-Agent War Room with live SSE streaming, "
+        "Render-ready deployment, full inter-agent transcript & fix patches in the master PDF."
     )
     client_url = env_client or _DEFAULT_CLIENT_APK_URL
     admin_url = env_admin or _DEFAULT_ADMIN_APK_URL
@@ -1727,24 +1727,6 @@ async def _fetch_cached_release_meta() -> dict:
     _RELEASE_CACHE["ts"] = now
     _RELEASE_CACHE["data"] = meta
     return dict(meta)
-
-
-@app.get("/control-panel", response_class=HTMLResponse)
-def web_admin_control_panel():
-    """PIN-authenticated dark-cyber Web Admin Dashboard synced with Railway DB & Admin APK."""
-    csp_nonce = secrets.token_urlsafe(16)
-    html_doc = render_control_panel_html(csp_nonce=csp_nonce, app_version=APP_VERSION)
-    return HTMLResponse(
-        content=html_doc,
-        headers={
-            "Cache-Control": "no-store, private",
-            "Content-Security-Policy": (
-                f"default-src 'self'; script-src 'self' 'nonce-{csp_nonce}'; "
-                "style-src 'self' 'unsafe-inline'; connect-src 'self'; "
-                "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
-            ),
-        },
-    )
 
 
 @app.get("/")
@@ -1878,7 +1860,7 @@ async def app_live_config(request: Request):
             "client_poc_sandbox": True,
             "hacker_poc_suite_6": True,
             "http_repeater_mitm_lab": True,
-            "web_control_panel": True,
+            "web_control_panel": False,
             "apk_admin_blueprint_eof": True,
             "installed_apps_picker": True,
             "enterprise_modules_6": True,
@@ -7101,3 +7083,127 @@ def admin_license_toggle(payload: AdminLicenseTogglePayload, request: Request, p
     conn.commit()
     conn.close()
     return {"ok": True, "entry": updated, "vip_license_keys": keys_list}
+
+
+# ---------------------------------------------------------------------------
+# v7.1.0 - 11-Agent War Room (Hacktool-all engine adapter, Render-ready SSE)
+# ---------------------------------------------------------------------------
+class WarRoomStartRequest(BaseModel):
+    target_url: str
+    test_token: str = ""
+    apk_name: str = ""
+    authorized_test_account: bool = False
+
+
+@app.get("/api/warroom/agents")
+def warroom_agents():
+    """The 11 specialists, each backed by a real module in hacktool_engine."""
+    roster = agent_roster()
+    return {
+        "ok": True,
+        "count": len(roster),
+        "agents": roster,
+        "source_repo": "https://github.com/akashtyagi534-tech/Hacktool-all",
+        "source_branch": "feat/memory-governor",
+    }
+
+
+@app.post("/api/warroom/start")
+def warroom_start(payload: WarRoomStartRequest):
+    """Start an authorized audit; returns the job id for SSE or polling."""
+    try:
+        job = warroom_engine.start(
+            target_url=payload.target_url,
+            test_token=payload.test_token,
+            apk_name=payload.apk_name,
+            authorized=payload.authorized_test_account,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    return {
+        "ok": True,
+        **job,
+        "stream_url": f"/api/warroom/stream/{job['job_id']}",
+        "events_url": f"/api/warroom/events/{job['job_id']}",
+        "report_url": f"/api/warroom/report/{job['job_id']}",
+    }
+
+
+@app.get("/api/warroom/status/{job_id}")
+def warroom_status(job_id: str):
+    job = warroom_engine.get(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="War room job not found or expired")
+    return {"ok": True, **job.public()}
+
+
+@app.get("/api/warroom/events/{job_id}")
+def warroom_events(job_id: str, since: int = Query(0, ge=0)):
+    """Polling fallback: every event after ``since`` plus the next cursor."""
+    snap = warroom_engine.snapshot(job_id, since)
+    if snap is None:
+        raise HTTPException(status_code=404, detail="War room job not found or expired")
+    return {"ok": True, **snap}
+
+
+@app.get("/api/warroom/stream/{job_id}")
+async def warroom_stream(job_id: str, request: Request, since: int = Query(0, ge=0)):
+    """Server-Sent Events with a ``: heartbeat`` every 10s so Render's proxy
+    keeps the connection alive. The client may fall back to the events route."""
+    job = warroom_engine.get(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="War room job not found or expired")
+
+    async def event_generator():
+        cursor = since
+        last_ping = time.monotonic()
+        while True:
+            if await request.is_disconnected():
+                break
+            snap = warroom_engine.snapshot(job_id, cursor)
+            if snap is None:
+                break
+            for event in snap["events"]:
+                yield f"id: {event['index']}\ndata: {json.dumps(event, ensure_ascii=False)}\n\n"
+            cursor = snap["next_since"]
+            now = time.monotonic()
+            if now - last_ping >= 10:
+                yield ": heartbeat\n\n"
+                last_ping = now
+            if job.status in ("completed", "failed") and not snap["events"]:
+                yield "event: done\ndata: " + json.dumps(
+                    {"job_id": job_id, "status": job.status, "score": snap["score"]}
+                ) + "\n\n"
+                break
+            await asyncio.sleep(0.8)
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache, no-transform",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
+
+
+@app.get("/api/warroom/report/{job_id}")
+def warroom_report(job_id: str):
+    """Master PDF: score, crack positions, full agent transcript, fix patches."""
+    job = warroom_engine.get(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="War room job not found or expired")
+    snap = job.public()
+    with job.lock:
+        events = list(job.events)
+        findings = list(job.findings)
+    pdf = generate_war_room_pdf(snap, events, findings)
+    return Response(
+        content=pdf,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="KavachScan-WarRoom-{job_id}.pdf"',
+            "Cache-Control": "no-store",
+        },
+    )

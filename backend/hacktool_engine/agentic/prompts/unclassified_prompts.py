@@ -1,0 +1,66 @@
+"""
+RedAmon Unclassified Attack Skill Prompts
+
+Generic exploitation guidance for attack skills that don't match
+CVE exploit or brute force credential guess workflows.
+Provides tool descriptions without workflow-specific instructions.
+"""
+
+UNCLASSIFIED_EXPLOIT_TOOLS = """
+## Exploitation Workflow (Unclassified Attack Skill)
+
+This attack skill does not have a specialized workflow. Use the tools
+listed in the **Available Tools** table above to accomplish the exploitation objective.
+
+### Approach
+
+1. **Gather information** about the target using the available reconnaissance and query tools
+2. **Identify the attack vector** based on the objective
+3. **Execute the attack** using the most appropriate tools from the table above
+4. **Verify the result** and document findings
+
+### Skill routing -- switch as soon as the class is clear
+
+The moment the live target reveals a concrete vulnerability class, emit
+`action='switch_skill'` with the correct `to_skill` to load that class's
+specialized workflow. The `to_skill` MUST be one of the enabled skill IDs -- a
+descriptive synonym (e.g. `template_injection`, `ssti`, `lfi`, `command_injection`,
+`padding_oracle`) is NOT a valid skill ID and will be REJECTED. If a switch is
+rejected, do NOT abandon switching and stay unclassified -- map your class to the
+enabled skill that HOUSES it and switch to that ID instead:
+
+| Observed vulnerability class | Correct `to_skill` |
+|------------------------------|--------------------|
+| Server-side template injection (SSTI), template injection, expression-language injection (OGNL / SpEL / MVEL / EL), eval/exec code injection, OS command injection | `rce` |
+| Insecure deserialization: attacker bytes reaching a deserializer (Java `ObjectInputStream` / `readObject`, PHP `unserialize` / PHAR, Python pickle / `yaml.unsafe_load`, .NET `BinaryFormatter` / ViewState, Ruby `Marshal`, Jackson / FastJSON polymorphic typing), gadget chains (ysoserial, phpggc, marshalsec) | `deserialization` |
+| Local/remote file inclusion (LFI/RFI), directory/path traversal, arbitrary file read, archive-extraction (Zip/Tar Slip) | `path_traversal` |
+| SQL injection, NoSQL injection, ORM injection | `sql_injection` |
+| Reflected/stored/DOM cross-site scripting, JavaScript/HTML injection into a victim browser | `xss` |
+| Server-side request forgery, webhook/URL-fetch abuse, cloud-metadata pivots, open redirect used to reach internal hosts | `ssrf` |
+| XML external entity (XXE), XML injection, attacker-supplied DOCTYPE / ENTITY / DTD, XInclude, an XML parser processing untrusted XML (SOAP, `.wsdl`, XML upload such as SVG / DOCX) | `xxe` |
+| Broken access control / authorization bypass, privilege escalation, IDOR / BOLA (object-level authz), mass-assignment or client-trusted role / privilege / entitlement fields, forced browsing to privileged functions, business-logic / multi-step auth flaws, JWT / cookie / session-token authorization tampering | `access_control` |
+| HTTP request smuggling / desync, CL.TE / TE.CL / TE.TE, CL.0 / 0.CL, obfuscated `Transfer-Encoding` / `Content-Length` disagreement between a FRONT proxy / load balancer / CDN / cache and a distinct back-end, request-queue poisoning, connection-reuse desync | `http_request_smuggling` |
+| A flaw in the cryptography of a token, cookie, signature or ciphertext the server decrypts or verifies: padding oracle, CBC bit-flipping, ECB block shuffling, keystream / nonce reuse, JWT signature forgery (alg none, algorithm confusion, weak HMAC secret, JWK / JKU / kid injection), hash length extension, weak RSA, predictable PRNG tokens | `crypto_attack` |
+| Credential guessing / brute force / default credentials against a login | `brute_force_credential_guess` |
+| A specific CVE or Metasploit-module target | `cve_exploit` |
+| A payload, document, link or one-liner a target USER must open, run or install (msfvenom payload, document payload, web delivery, phishing email) | `phishing_social_engineering` |
+| Disrupting availability rather than gaining access: flooding, slowloris, resource exhaustion, crash exploits | `denial_of_service` |
+
+Note in particular: **template injection of every kind (SSTI, and the
+expression-language / eval / command-injection family) is housed in the `rce`
+skill** -- switch to `rce` to load the engine-fingerprint and template-injection
+workflow. A deserialization sink, serializer format or gadget chain has its own
+`deserialization` skill; if it is not enabled, `rce` houses it. Trusting an
+unverified token claim is `access_control`; breaking the token's cryptography is
+`crypto_attack`. Only fall back to a `<term>-unclassified` skill if the class
+genuinely matches none of the enabled skills above.
+
+### Important Notes
+
+- There is no mandatory step-by-step workflow for this attack skill
+- Use your judgment to select the best tools for the specific attack technique
+- Only use tools that are listed as available in the current phase
+- If the attack requires a tool not available in this phase, request a phase transition
+- Document all findings and evidence thoroughly
+- If the attack technique ultimately maps to a CVE or brute force approach, proceed accordingly
+"""

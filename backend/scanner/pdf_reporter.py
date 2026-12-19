@@ -687,3 +687,134 @@ def generate_executive_pdf(
     w.footer()
     w.c.save()
     return buf.getvalue()
+
+
+def generate_war_room_pdf(
+    job: dict,
+    events: list[dict] | None = None,
+    findings: list[dict] | None = None,
+    agency_name: str = "KavachScan Cyber Consultancy",
+    agency_tagline: str = "Authorized App & Web Security Review",
+) -> bytes:
+    """v7.1.0 - War Room master report: score, crack positions, agent log, fixes."""
+    events = events or []
+    findings = findings or []
+    job = job or {}
+    target = str(job.get("target_url") or "authorized-target")
+    apk_name = str(job.get("apk_name") or "")
+    score = int(job.get("score") or 0)
+    created = str(job.get("created_at") or "")
+    finished = str(job.get("finished_at") or datetime.utcnow().isoformat())
+    by_sev = job.get("findings_by_severity") or {}
+    by_sev = {
+        sev: int(by_sev.get(sev) or by_sev.get(sev.lower()) or 0)
+        for sev in SEVERITY_ORDER
+    }
+
+    buf = io.BytesIO()
+    w = _PdfWriter(buf, agency_name)
+
+    # ---- 1. Cover / executive summary -----------------------------------
+    w.c.setFillColor(OBSIDIAN)
+    w.c.rect(0, w.h - 118, w.w, 118, fill=1, stroke=0)
+    w.c.setFillColor(EMERALD)
+    w.c.setFont("Helvetica-Bold", 9)
+    w.c.drawString(44, w.h - 30, "KAVACHSCAN PRO V2  |  11-AGENT WAR ROOM REPORT")
+    w.c.setFillColor(colors.white)
+    w.c.setFont("Helvetica-Bold", 18)
+    w.c.drawString(44, w.h - 60, _safe(target, 62))
+    w.c.setFillColor(CYAN)
+    w.c.setFont("Helvetica", 8.5)
+    badge = f"Target: {_safe(target, 70)}"
+    if apk_name:
+        badge += f"   |   APK: {_safe(apk_name, 40)}"
+    w.c.drawString(44, w.h - 78, badge)
+    w.c.drawString(44, w.h - 94, f"{agency_tagline}  |  Started (UTC): {_safe(created, 26)}  |  Finished: {_safe(finished, 26)}")
+    w.c.setFillColor(EMERALD if score >= 80 else (ORANGE if score >= 50 else CRIMSON))
+    w.c.setFont("Helvetica-Bold", 32)
+    w.c.drawRightString(w.w - 44, w.h - 66, f"{score}/100")
+    w.c.setFillColor(colors.white)
+    w.c.setFont("Helvetica", 8)
+    w.c.drawRightString(w.w - 44, w.h - 82, "SECURITY SCORE")
+
+    w.y = w.h - 146
+    w.heading("1. Executive Summary & Security Score", CYAN)
+    total = sum(int(by_sev.get(s, 0) or 0) for s in SEVERITY_ORDER)
+    top_sev = next((s for s in SEVERITY_ORDER if int(by_sev.get(s, 0) or 0) > 0), "INFO")
+    w.line(f"The 11-agent war room finished with {total} finding(s). Highest severity: {top_sev}. "
+           f"Security score {score}/100 (100 = no issues observed, lower = more risk).", size=9.5)
+    w.line(f"Target domain/URL: {_safe(target, 140)}", size=8.5, color=SLATE)
+    if apk_name:
+        w.line(f"APK badge: {_safe(apk_name, 90)}", size=8.5, color=SLATE)
+
+    # Summary table
+    w.ensure(46)
+    table_x, table_y = 44, w.y - 4
+    col_w = (w.w - 88) / 6
+    headers = ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO", "TOTAL"]
+    w.c.setFont("Helvetica-Bold", 7.5)
+    for idx, label in enumerate(headers):
+        w.c.setFillColor(SEVERITY_COLORS.get(label, SLATE) if label != "TOTAL" else EMERALD)
+        w.c.drawCentredString(table_x + idx * col_w + col_w / 2, table_y - 2, label)
+    w.c.setFont("Helvetica-Bold", 15)
+    for idx, label in enumerate(headers):
+        value = total if label == "TOTAL" else int(by_sev.get(label, 0) or 0)
+        w.c.setFillColor(SEVERITY_COLORS.get(label, SLATE) if label != "TOTAL" else EMERALD)
+        w.c.drawCentredString(table_x + idx * col_w + col_w / 2, table_y - 20, str(value))
+    w.y = table_y - 34
+
+    # ---- 2. Exact crack positions --------------------------------------
+    w.heading("2. Exact Crack Positions (URL, endpoint, parameter, severity, proof)", ORANGE)
+    if not findings:
+        w.line("No crack positions were confirmed for this target.", size=9, color=EMERALD)
+    for idx, f in enumerate(findings[:40], start=1):
+        sev = str(f.get("severity", "info")).upper()
+        w.ensure(58)
+        w.line(f"{idx}. [{sev}] {_safe(f.get('title', ''), 130)}", "Helvetica-Bold", 9, SEVERITY_COLORS.get(sev, SLATE))
+        w.line(f"Agent: {_safe(f.get('agent_name', '-'), 60)}   Verified: {f.get('verified', False)}", size=7.8, color=SLATE)
+        w.line(f"Endpoint: {_safe(f.get('endpoint', '-'), 170)}", size=7.8)
+        w.line(f"URL: {_safe(f.get('url', '-'), 170)}", size=7.8)
+        if f.get("parameter"):
+            w.line(f"Parameter: {_safe(f.get('parameter'), 80)}", size=7.8)
+        w.line(f"Proof: {_safe(f.get('proof', '-'), 220)}", size=7.8, color=SLATE)
+
+    # ---- 3. 11-agent investigation log & chat transcript ----------------
+    w.heading("3. 11-Agent Investigation Log & Chat Transcript", CYAN)
+    if not events:
+        w.line("No agent events were recorded.", size=9, color=SLATE)
+    for ev in events[:400]:
+        status = str(ev.get("status", "")).lower()
+        color = {"found": CRIMSON, "done": EMERALD, "talking": CYAN,
+                 "scanning": ORANGE, "thinking": SLATE}.get(status, SLATE)
+        w.ensure(30)
+        stamp = _safe(str(ev.get("timestamp", ""))[11:19], 12)
+        to_agent = str(ev.get("to_agent") or "")
+        arrow = f" -> {_safe(to_agent, 30)}" if to_agent else ""
+        w.line(f"[{stamp}] {_safe(ev.get('agent_name', 'Agent'), 34)} ({status}){arrow}",
+               "Helvetica-Bold", 8, color)
+        w.line(_safe(ev.get("message", ""), 260), size=7.8, indent=54)
+        thought = str(ev.get("thought") or "").strip()
+        if thought:
+            w.line("Thinking/tracking: " + _safe(thought, 260), size=7.2, indent=54, color=SLATE)
+        position = str(ev.get("target_position") or "").strip()
+        if position:
+            w.line("Position: " + _safe(position, 200), size=7.2, indent=54, color=SLATE)
+
+    # ---- 4. Ready-to-apply fix code patches -----------------------------
+    w.heading("4. Ready-to-Apply Fix Code Patches", EMERALD)
+    fixes = [f for f in findings if f.get("fix_code")]
+    if not fixes:
+        w.line("No remediation patches were generated (no issues with a code fix).", size=9, color=EMERALD)
+    for idx, f in enumerate(fixes[:30], start=1):
+        sev = str(f.get("severity", "info")).upper()
+        w.ensure(60)
+        w.line(f"Patch {idx} - [{sev}] {_safe(f.get('title', ''), 120)}",
+               "Helvetica-Bold", 9, SEVERITY_COLORS.get(sev, SLATE))
+        w.line(f"Applies to: {_safe(f.get('endpoint', '-'), 160)}", size=7.6, color=SLATE)
+        for line_no, code_line in enumerate(_safe(f.get("fix_code"), 1200).splitlines()[:14], start=1):
+            w.line(f"  {line_no:>2}: {code_line}", size=7.4, indent=54)
+        w.y -= 4
+
+    w.footer()
+    w.c.save()
+    return buf.getvalue()

@@ -12,6 +12,7 @@ import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'test_id_session_grabber.dart';
+import 'agent_war_room_screen.dart';
 import 'local_apk_extractor.dart';
 import 'live_traffic_sniffer.dart';
 import 'self_hardening_guard.dart';
@@ -448,6 +449,19 @@ class _ApiTamperScreenState extends State<ApiTamperScreen> {
           : 'Enter a target URL, or capture endpoints from the APK / live traffic in Advanced Tools.');
       return;
     }
+    // v7.1.0 - the 1-tap audit opens the 11-Agent War Room; the master audit
+    // below keeps running in the background so its existing results stay intact.
+    unawaited(Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => AgentWarRoomScreen(
+          apiBase: widget.apiBase,
+          targetUrl: target,
+          testToken: tokenCtrl.text.trim(),
+          apkName: apkName,
+          isHindi: hi,
+        ),
+      ),
+    ));
     Map<String, dynamic>? samplePayload;
     final rawPayload = payloadCtrl.text.trim();
     if (rawPayload.isNotEmpty) {

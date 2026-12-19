@@ -17,6 +17,7 @@ import 'package:share_plus/share_plus.dart';
 
 import 'audit_500_screen.dart';
 import 'api_tamper_screen.dart';
+import 'backend_config.dart';
 import 'consultancy_screens.dart';
 import 'enterprise_screens.dart';
 import 'hacker_eye_screens.dart';
@@ -55,6 +56,25 @@ class _KavachScanClientAppState extends State<KavachScanClientApp> {
   Map<String, dynamic>? currentUser;
 
   @override
+  void initState() {
+    super.initState();
+    // Restore the saved Backend URL (Render / local / Termux) after restart.
+    BackendConfig.load().then((url) {
+      if (!mounted) return;
+      final clean = (url ?? '').trim();
+      if (clean.isNotEmpty && clean != apiBase) {
+        setState(() => apiBase = clean);
+      }
+    });
+  }
+
+  void _updateApiBase(String url) {
+    final clean = url.trim();
+    setState(() => apiBase = clean);
+    BackendConfig.save(clean);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -77,7 +97,7 @@ class _KavachScanClientAppState extends State<KavachScanClientApp> {
               user: currentUser!,
               isHindi: isHindi,
               apiBase: apiBase,
-              onUpdateApiBase: (url) => setState(() => apiBase = url),
+              onUpdateApiBase: _updateApiBase,
               onToggleLang: () => setState(() => isHindi = !isHindi),
             ),
     );
@@ -445,6 +465,7 @@ class _LuxuryCommandCenterScreenState extends State<LuxuryCommandCenterScreen>
   late final TextEditingController apiUrlEditCtrl;
   final vipKeyCtrl = TextEditingController();
   bool isVipActive = false;
+  bool backendTesting = false;
   OtaState otaState = const OtaState();
   bool checkingOta = false;
 
@@ -520,6 +541,47 @@ class _LuxuryCommandCenterScreenState extends State<LuxuryCommandCenterScreen>
     _syncOta();
     _initSharedFileReceiver();
     _loadAgencyBrandingSilent();
+  }
+
+  // v7.1.0 - Backend URL (Render / local / Termux) save + live health test.
+  Future<void> _testBackendConnection() async {
+    var url = apiUrlEditCtrl.text.trim();
+    while (url.endsWith('/')) {
+      url = url.substring(0, url.length - 1);
+    }
+    if (url.isEmpty) {
+      showKavachSnack(context, "Backend URL daalein pehle / enter a Backend URL first.",
+          isError: true);
+      return;
+    }
+    setState(() => backendTesting = true);
+    try {
+      final res = await http
+          .get(Uri.parse('$url/api/health'))
+          .timeout(const Duration(seconds: 12));
+      if (!mounted) return;
+      if (res.statusCode == 200) {
+        String version = '';
+        try {
+          final decoded = jsonDecode(res.body);
+          if (decoded is Map) version = (decoded['version'] ?? '').toString();
+        } catch (_) {}
+        showKavachSnack(
+            context, version.isEmpty ? "Connected ✅" : "Connected ✅ (v$version)");
+      } else {
+        showKavachSnack(context, "Backend responded HTTP ${res.statusCode}",
+            isError: true);
+      }
+    } catch (e) {
+      if (mounted) {
+        showKavachSnack(
+            context,
+            "Unreachable ❌ ${e.toString().replaceAll('Exception: ', '')}",
+            isError: true);
+      }
+    } finally {
+      if (mounted) setState(() => backendTesting = false);
+    }
   }
 
   Future<void> _initSharedFileReceiver() async {
@@ -7602,28 +7664,62 @@ class _LuxuryCommandCenterScreenState extends State<LuxuryCommandCenterScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                "Cloud X-Ray Backend URL",
+                "Backend URL (Render / Local / Termux IP)",
                 style:
                     TextStyle(fontWeight: FontWeight.w800, color: kCyberCyan),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                "Paste your Render URL or a local server address. Saved on this device.",
+                style: TextStyle(color: Colors.white54, fontSize: 10),
               ),
               const SizedBox(height: 8),
               TextField(
                 controller: apiUrlEditCtrl,
                 style: const TextStyle(fontSize: 12),
-                decoration: const InputDecoration(border: OutlineInputBorder()),
+                keyboardType: TextInputType.url,
+                decoration: const InputDecoration(
+                  hintText: "https://your-app.onrender.com",
+                  border: OutlineInputBorder(),
+                ),
               ),
               const SizedBox(height: 10),
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: kElectricEmerald,
-                  side: const BorderSide(color: kElectricEmerald),
-                ),
-                onPressed: () {
-                  widget.onUpdateApiBase(apiUrlEditCtrl.text.trim());
-                  showKavachSnack(context, "Cloud Endpoint Updated ✅");
-                },
-                icon: const Icon(Icons.cloud_done_rounded, size: 18),
-                label: const Text("Save Cloud Endpoint"),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: kElectricEmerald,
+                        side: const BorderSide(color: kElectricEmerald),
+                      ),
+                      onPressed: () {
+                        widget.onUpdateApiBase(apiUrlEditCtrl.text.trim());
+                        showKavachSnack(context, "Backend URL Saved ✅");
+                      },
+                      icon: const Icon(Icons.cloud_done_rounded, size: 18),
+                      label: const Text("Save Backend URL"),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: kCyberCyan,
+                        side: const BorderSide(color: kCyberCyan),
+                      ),
+                      onPressed: backendTesting ? null : _testBackendConnection,
+                      icon: backendTesting
+                          ? const SizedBox(
+                              width: 14,
+                              height: 14,
+                              child: CircularProgressIndicator(
+                                  strokeWidth: 2, color: kCyberCyan),
+                            )
+                          : const Icon(Icons.wifi_tethering_rounded, size: 18),
+                      label: const Text("Test Connection"),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

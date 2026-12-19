@@ -1,0 +1,7538 @@
+{
+    "1004": {
+        "ChildOf": [
+            "732"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1007": {
+        "ChildOf": [
+            "451"
+        ],
+        "RelatedAttackPatterns": [
+            "632"
+        ]
+    },
+    "102": {
+        "ChildOf": [
+            "694",
+            "1173"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1021": {
+        "ChildOf": [
+            "441",
+            "451"
+        ],
+        "RelatedAttackPatterns": [
+            "587",
+            "181",
+            "654",
+            "506",
+            "504",
+            "222",
+            "103"
+        ]
+    },
+    "1022": {
+        "ChildOf": [
+            "266"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1023": {
+        "ChildOf": [
+            "697"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1024": {
+        "ChildOf": [
+            "697"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1025": {
+        "ChildOf": [
+            "697"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "103": {
+        "ChildOf": [
+            "573"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1037": {
+        "ChildOf": [
+            "1038"
+        ],
+        "RelatedAttackPatterns": [
+            "663"
+        ]
+    },
+    "1038": {
+        "ChildOf": [
+            "758",
+            "435"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1039": {
+        "ChildOf": [
+            "693",
+            "697"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "104": {
+        "ChildOf": [
+            "573"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1041": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1042": {
+        "ChildOf": [
+            "1176"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1043": {
+        "ChildOf": [
+            "1093"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1044": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1045": {
+        "ChildOf": [
+            "1076"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1046": {
+        "ChildOf": [
+            "1176"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1047": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1048": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1049": {
+        "ChildOf": [
+            "1176"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "105": {
+        "ChildOf": [
+            "1173"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1050": {
+        "ChildOf": [
+            "405"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1051": {
+        "ChildOf": [
+            "1419"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1052": {
+        "ChildOf": [
+            "1419"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1053": {
+        "ChildOf": [
+            "1059"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1054": {
+        "ChildOf": [
+            "1061"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1055": {
+        "ChildOf": [
+            "1093"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1056": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1057": {
+        "ChildOf": [
+            "1061"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1058": {
+        "ChildOf": [
+            "662"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1059": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "106": {
+        "ChildOf": [
+            "1173"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1060": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1061": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1062": {
+        "ChildOf": [
+            "1061"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1063": {
+        "ChildOf": [
+            "1176"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1064": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1065": {
+        "ChildOf": [
+            "695"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1066": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1067": {
+        "ChildOf": [
+            "1176"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1068": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1069": {
+        "ChildOf": [
+            "1071"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "107": {
+        "ChildOf": [
+            "561"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1070": {
+        "ChildOf": [
+            "1076"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1071": {
+        "ChildOf": [
+            "1164"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1072": {
+        "ChildOf": [
+            "405"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1073": {
+        "ChildOf": [
+            "405"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1074": {
+        "ChildOf": [
+            "1093"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1075": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1076": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1077": {
+        "ChildOf": [
+            "480",
+            "697"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1078": {
+        "ChildOf": [
+            "1076"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1079": {
+        "ChildOf": [
+            "1076"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "108": {
+        "ChildOf": [
+            "1173"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1080": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1082": {
+        "ChildOf": [
+            "1076"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1083": {
+        "ChildOf": [
+            "1061"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1084": {
+        "ChildOf": [
+            "405"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1085": {
+        "ChildOf": [
+            "1078"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1086": {
+        "ChildOf": [
+            "1093"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1087": {
+        "ChildOf": [
+            "1076"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1088": {
+        "ChildOf": [
+            "821"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1089": {
+        "ChildOf": [
+            "405"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "109": {
+        "ChildOf": [
+            "1173"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1090": {
+        "ChildOf": [
+            "1061"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1091": {
+        "ChildOf": [
+            "1076",
+            "772"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1092": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1093": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1094": {
+        "ChildOf": [
+            "405"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1095": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1096": {
+        "ChildOf": [
+            "820"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1097": {
+        "ChildOf": [
+            "1076"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1098": {
+        "ChildOf": [
+            "1076"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1099": {
+        "ChildOf": [
+            "1078"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "11": {
+        "ChildOf": [
+            "489"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "110": {
+        "ChildOf": [
+            "1164"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1100": {
+        "ChildOf": [
+            "1061"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1101": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1102": {
+        "ChildOf": [
+            "758"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1103": {
+        "ChildOf": [
+            "758"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1104": {
+        "ChildOf": [
+            "1357"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1105": {
+        "ChildOf": [
+            "1061",
+            "758"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1106": {
+        "ChildOf": [
+            "1078"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1107": {
+        "ChildOf": [
+            "1078"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1108": {
+        "ChildOf": [
+            "1076"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1109": {
+        "ChildOf": [
+            "1078"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "111": {
+        "ChildOf": [
+            "695"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1110": {
+        "ChildOf": [
+            "1059"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1111": {
+        "ChildOf": [
+            "1059"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1112": {
+        "ChildOf": [
+            "1059"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1113": {
+        "ChildOf": [
+            "1078"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1114": {
+        "ChildOf": [
+            "1078"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1115": {
+        "ChildOf": [
+            "1078"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1116": {
+        "ChildOf": [
+            "1078"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1117": {
+        "ChildOf": [
+            "1078"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1118": {
+        "ChildOf": [
+            "1059"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1119": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "112": {
+        "ChildOf": [
+            "1286"
+        ],
+        "RelatedAttackPatterns": [
+            "230",
+            "231"
+        ]
+    },
+    "1120": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1121": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1122": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1123": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1124": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1125": {
+        "ChildOf": [
+            "1120"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1126": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1127": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "113": {
+        "ChildOf": [
+            "436",
+            "93"
+        ],
+        "RelatedAttackPatterns": [
+            "85",
+            "34",
+            "31",
+            "105"
+        ]
+    },
+    "114": {
+        "ChildOf": [
+            "73"
+        ],
+        "RelatedAttackPatterns": [
+            "108",
+            "640"
+        ]
+    },
+    "115": {
+        "ChildOf": [
+            "436"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "116": {
+        "ChildOf": [
+            "707"
+        ],
+        "RelatedAttackPatterns": [
+            "85",
+            "104",
+            "73",
+            "81"
+        ]
+    },
+    "1164": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "117": {
+        "ChildOf": [
+            "116"
+        ],
+        "RelatedAttackPatterns": [
+            "268",
+            "81",
+            "93"
+        ]
+    },
+    "1173": {
+        "ChildOf": [
+            "20"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1174": {
+        "ChildOf": [
+            "1173"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1176": {
+        "ChildOf": [
+            "405"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1177": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "118": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": [
+            "10",
+            "8",
+            "45",
+            "24",
+            "9",
+            "46",
+            "14",
+            "47"
+        ]
+    },
+    "1187": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "1188": {
+        "ChildOf": [
+            "1419",
+            "344"
+        ],
+        "RelatedAttackPatterns": [
+            "665"
+        ]
+    },
+    "1189": {
+        "ChildOf": [
+            "668",
+            "653"
+        ],
+        "RelatedAttackPatterns": [
+            "124"
+        ]
+    },
+    "119": {
+        "ChildOf": [
+            "118"
+        ],
+        "RelatedAttackPatterns": [
+            "10",
+            "8",
+            "45",
+            "100",
+            "24",
+            "9",
+            "42",
+            "46",
+            "14",
+            "47",
+            "44",
+            "123"
+        ]
+    },
+    "1190": {
+        "ChildOf": [
+            "696"
+        ],
+        "RelatedAttackPatterns": [
+            "180"
+        ]
+    },
+    "1191": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "1",
+            "180"
+        ]
+    },
+    "1192": {
+        "ChildOf": [
+            "657"
+        ],
+        "RelatedAttackPatterns": [
+            "113"
+        ]
+    },
+    "1193": {
+        "ChildOf": [
+            "696"
+        ],
+        "RelatedAttackPatterns": [
+            "1",
+            "180"
+        ]
+    },
+    "12": {
+        "ChildOf": [
+            "756"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "120": {
+        "ChildOf": [
+            "787"
+        ],
+        "RelatedAttackPatterns": [
+            "10",
+            "8",
+            "45",
+            "100",
+            "24",
+            "9",
+            "42",
+            "46",
+            "14",
+            "47",
+            "67",
+            "92",
+            "44"
+        ]
+    },
+    "1204": {
+        "ChildOf": [
+            "330"
+        ],
+        "RelatedAttackPatterns": [
+            "20",
+            "97"
+        ]
+    },
+    "1209": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": [
+            "121"
+        ]
+    },
+    "121": {
+        "ChildOf": [
+            "788",
+            "787"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "122": {
+        "ChildOf": [
+            "788",
+            "787"
+        ],
+        "RelatedAttackPatterns": [
+            "92"
+        ]
+    },
+    "1220": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "1",
+            "180"
+        ]
+    },
+    "1221": {
+        "ChildOf": [
+            "1419"
+        ],
+        "RelatedAttackPatterns": [
+            "166"
+        ]
+    },
+    "1222": {
+        "ChildOf": [
+            "1220"
+        ],
+        "RelatedAttackPatterns": [
+            "679"
+        ]
+    },
+    "1223": {
+        "ChildOf": [
+            "362"
+        ],
+        "RelatedAttackPatterns": [
+            "26"
+        ]
+    },
+    "1224": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "680"
+        ]
+    },
+    "1229": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "123": {
+        "ChildOf": [
+            "787"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1230": {
+        "ChildOf": [
+            "285"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1231": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "680"
+        ]
+    },
+    "1232": {
+        "ChildOf": [
+            "667"
+        ],
+        "RelatedAttackPatterns": [
+            "166"
+        ]
+    },
+    "1233": {
+        "ChildOf": [
+            "667",
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "176",
+            "680"
+        ]
+    },
+    "1234": {
+        "ChildOf": [
+            "667"
+        ],
+        "RelatedAttackPatterns": [
+            "176"
+        ]
+    },
+    "1235": {
+        "ChildOf": [
+            "400"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1236": {
+        "ChildOf": [
+            "74"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1239": {
+        "ChildOf": [
+            "1272"
+        ],
+        "RelatedAttackPatterns": [
+            "204",
+            "150",
+            "545",
+            "37"
+        ]
+    },
+    "124": {
+        "ChildOf": [
+            "787",
+            "786"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1240": {
+        "ChildOf": [
+            "327"
+        ],
+        "RelatedAttackPatterns": [
+            "97"
+        ]
+    },
+    "1241": {
+        "ChildOf": [
+            "330"
+        ],
+        "RelatedAttackPatterns": [
+            "97"
+        ]
+    },
+    "1242": {
+        "ChildOf": [
+            "912"
+        ],
+        "RelatedAttackPatterns": [
+            "212",
+            "36"
+        ]
+    },
+    "1243": {
+        "ChildOf": [
+            "1263"
+        ],
+        "RelatedAttackPatterns": [
+            "545",
+            "116"
+        ]
+    },
+    "1244": {
+        "ChildOf": [
+            "863"
+        ],
+        "RelatedAttackPatterns": [
+            "114"
+        ]
+    },
+    "1245": {
+        "ChildOf": [
+            "684"
+        ],
+        "RelatedAttackPatterns": [
+            "74"
+        ]
+    },
+    "1246": {
+        "ChildOf": [
+            "400"
+        ],
+        "RelatedAttackPatterns": [
+            "212"
+        ]
+    },
+    "1247": {
+        "ChildOf": [
+            "1384"
+        ],
+        "RelatedAttackPatterns": [
+            "624",
+            "625"
+        ]
+    },
+    "1248": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "624",
+            "625"
+        ]
+    },
+    "1249": {
+        "ChildOf": [
+            "1250"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "125": {
+        "ChildOf": [
+            "119"
+        ],
+        "RelatedAttackPatterns": [
+            "540"
+        ]
+    },
+    "1250": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1251": {
+        "ChildOf": [
+            "1250"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1252": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "679"
+        ]
+    },
+    "1253": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "74"
+        ]
+    },
+    "1254": {
+        "ChildOf": [
+            "208",
+            "697"
+        ],
+        "RelatedAttackPatterns": [
+            "26"
+        ]
+    },
+    "1255": {
+        "ChildOf": [
+            "1300"
+        ],
+        "RelatedAttackPatterns": [
+            "189"
+        ]
+    },
+    "1256": {
+        "ChildOf": [
+            "285"
+        ],
+        "RelatedAttackPatterns": [
+            "624",
+            "625"
+        ]
+    },
+    "1257": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "456",
+            "679"
+        ]
+    },
+    "1258": {
+        "ChildOf": [
+            "1272"
+        ],
+        "RelatedAttackPatterns": [
+            "204",
+            "150",
+            "545",
+            "37"
+        ]
+    },
+    "1259": {
+        "ChildOf": [
+            "1294"
+        ],
+        "RelatedAttackPatterns": [
+            "121",
+            "681"
+        ]
+    },
+    "126": {
+        "ChildOf": [
+            "125",
+            "788"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1260": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "456",
+            "679"
+        ]
+    },
+    "1261": {
+        "ChildOf": [
+            "1384"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1262": {
+        "ChildOf": [
+            "1220",
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "680"
+        ]
+    },
+    "1263": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "401"
+        ]
+    },
+    "1264": {
+        "ChildOf": [
+            "821"
+        ],
+        "RelatedAttackPatterns": [
+            "663",
+            "233"
+        ]
+    },
+    "1265": {
+        "ChildOf": [
+            "662"
+        ],
+        "RelatedAttackPatterns": [
+            "74"
+        ]
+    },
+    "1266": {
+        "ChildOf": [
+            "212"
+        ],
+        "RelatedAttackPatterns": [
+            "545",
+            "675",
+            "37",
+            "546",
+            "150"
+        ]
+    },
+    "1267": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "121",
+            "681"
+        ]
+    },
+    "1268": {
+        "ChildOf": [
+            "266"
+        ],
+        "RelatedAttackPatterns": [
+            "180"
+        ]
+    },
+    "1269": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "439"
+        ]
+    },
+    "127": {
+        "ChildOf": [
+            "125",
+            "786"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1270": {
+        "ChildOf": [
+            "1294"
+        ],
+        "RelatedAttackPatterns": [
+            "633",
+            "121",
+            "681"
+        ]
+    },
+    "1271": {
+        "ChildOf": [
+            "909"
+        ],
+        "RelatedAttackPatterns": [
+            "74"
+        ]
+    },
+    "1272": {
+        "ChildOf": [
+            "226"
+        ],
+        "RelatedAttackPatterns": [
+            "150",
+            "546",
+            "545",
+            "37"
+        ]
+    },
+    "1273": {
+        "ChildOf": [
+            "200"
+        ],
+        "RelatedAttackPatterns": [
+            "560"
+        ]
+    },
+    "1274": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "456",
+            "679"
+        ]
+    },
+    "1275": {
+        "ChildOf": [
+            "923"
+        ],
+        "RelatedAttackPatterns": [
+            "62"
+        ]
+    },
+    "1276": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1277": {
+        "ChildOf": [
+            "1329"
+        ],
+        "RelatedAttackPatterns": [
+            "682"
+        ]
+    },
+    "1278": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "37",
+            "188",
+            "545"
+        ]
+    },
+    "1279": {
+        "ChildOf": [
+            "696",
+            "665"
+        ],
+        "RelatedAttackPatterns": [
+            "97"
+        ]
+    },
+    "128": {
+        "ChildOf": [
+            "682"
+        ],
+        "RelatedAttackPatterns": [
+            "92"
+        ]
+    },
+    "1280": {
+        "ChildOf": [
+            "696",
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "180"
+        ]
+    },
+    "1281": {
+        "ChildOf": [
+            "691"
+        ],
+        "RelatedAttackPatterns": [
+            "212"
+        ]
+    },
+    "1282": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": [
+            "458",
+            "679"
+        ]
+    },
+    "1283": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "680"
+        ]
+    },
+    "1284": {
+        "ChildOf": [
+            "20"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1285": {
+        "ChildOf": [
+            "20"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1286": {
+        "ChildOf": [
+            "20"
+        ],
+        "RelatedAttackPatterns": [
+            "66",
+            "676"
+        ]
+    },
+    "1287": {
+        "ChildOf": [
+            "20"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1288": {
+        "ChildOf": [
+            "20"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1289": {
+        "ChildOf": [
+            "20"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "129": {
+        "ChildOf": [
+            "1285"
+        ],
+        "RelatedAttackPatterns": [
+            "100"
+        ]
+    },
+    "1290": {
+        "ChildOf": [
+            "1294"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1291": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1292": {
+        "ChildOf": [
+            "1294"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1293": {
+        "ChildOf": [
+            "345"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1294": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "121",
+            "681"
+        ]
+    },
+    "1295": {
+        "ChildOf": [
+            "215"
+        ],
+        "RelatedAttackPatterns": [
+            "121"
+        ]
+    },
+    "1296": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "702",
+            "121"
+        ]
+    },
+    "1297": {
+        "ChildOf": [
+            "285"
+        ],
+        "RelatedAttackPatterns": [
+            "1",
+            "180"
+        ]
+    },
+    "1298": {
+        "ChildOf": [
+            "362"
+        ],
+        "RelatedAttackPatterns": [
+            "26"
+        ]
+    },
+    "1299": {
+        "ChildOf": [
+            "420",
+            "288",
+            "1220"
+        ],
+        "RelatedAttackPatterns": [
+            "554",
+            "457"
+        ]
+    },
+    "13": {
+        "ChildOf": [
+            "260"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "130": {
+        "ChildOf": [
+            "240"
+        ],
+        "RelatedAttackPatterns": [
+            "47"
+        ]
+    },
+    "1300": {
+        "ChildOf": [
+            "203"
+        ],
+        "RelatedAttackPatterns": [
+            "699",
+            "189"
+        ]
+    },
+    "1301": {
+        "ChildOf": [
+            "226"
+        ],
+        "RelatedAttackPatterns": [
+            "37"
+        ]
+    },
+    "1302": {
+        "ChildOf": [
+            "1294"
+        ],
+        "RelatedAttackPatterns": [
+            "121",
+            "681"
+        ]
+    },
+    "1303": {
+        "ChildOf": [
+            "203",
+            "1189"
+        ],
+        "RelatedAttackPatterns": [
+            "663"
+        ]
+    },
+    "1304": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "176"
+        ]
+    },
+    "131": {
+        "ChildOf": [
+            "682"
+        ],
+        "RelatedAttackPatterns": [
+            "100",
+            "47"
+        ]
+    },
+    "1310": {
+        "ChildOf": [
+            "1329"
+        ],
+        "RelatedAttackPatterns": [
+            "682"
+        ]
+    },
+    "1311": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "1",
+            "233",
+            "180"
+        ]
+    },
+    "1312": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "456",
+            "679"
+        ]
+    },
+    "1313": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "121"
+        ]
+    },
+    "1314": {
+        "ChildOf": [
+            "862"
+        ],
+        "RelatedAttackPatterns": [
+            "1"
+        ]
+    },
+    "1315": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "1",
+            "180"
+        ]
+    },
+    "1316": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "456",
+            "679"
+        ]
+    },
+    "1317": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "122"
+        ]
+    },
+    "1318": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "1",
+            "180"
+        ]
+    },
+    "1319": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "624",
+            "625"
+        ]
+    },
+    "132": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "1320": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "1",
+            "180"
+        ]
+    },
+    "1321": {
+        "ChildOf": [
+            "915"
+        ],
+        "RelatedAttackPatterns": [
+            "1",
+            "77",
+            "180"
+        ]
+    },
+    "1322": {
+        "ChildOf": [
+            "834"
+        ],
+        "RelatedAttackPatterns": [
+            "25"
+        ]
+    },
+    "1323": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "150",
+            "545",
+            "167"
+        ]
+    },
+    "1324": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "1325": {
+        "ChildOf": [
+            "770"
+        ],
+        "RelatedAttackPatterns": [
+            "130"
+        ]
+    },
+    "1326": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "68",
+            "679"
+        ]
+    },
+    "1327": {
+        "ChildOf": [
+            "923"
+        ],
+        "RelatedAttackPatterns": [
+            "1"
+        ]
+    },
+    "1328": {
+        "ChildOf": [
+            "285"
+        ],
+        "RelatedAttackPatterns": [
+            "176"
+        ]
+    },
+    "1329": {
+        "ChildOf": [
+            "1357",
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1330": {
+        "ChildOf": [
+            "1301"
+        ],
+        "RelatedAttackPatterns": [
+            "150",
+            "545",
+            "37"
+        ]
+    },
+    "1331": {
+        "ChildOf": [
+            "668",
+            "653"
+        ],
+        "RelatedAttackPatterns": [
+            "124"
+        ]
+    },
+    "1332": {
+        "ChildOf": [
+            "1384"
+        ],
+        "RelatedAttackPatterns": [
+            "624",
+            "625"
+        ]
+    },
+    "1333": {
+        "ChildOf": [
+            "407"
+        ],
+        "RelatedAttackPatterns": [
+            "492"
+        ]
+    },
+    "1334": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "624",
+            "625"
+        ]
+    },
+    "1335": {
+        "ChildOf": [
+            "682"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1336": {
+        "ChildOf": [
+            "94"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1338": {
+        "ChildOf": [
+            "1384"
+        ],
+        "RelatedAttackPatterns": [
+            "624",
+            "625"
+        ]
+    },
+    "1339": {
+        "ChildOf": [
+            "682"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "134": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": [
+            "135",
+            "67"
+        ]
+    },
+    "1341": {
+        "ChildOf": [
+            "675"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1342": {
+        "ChildOf": [
+            "226"
+        ],
+        "RelatedAttackPatterns": [
+            "696"
+        ]
+    },
+    "135": {
+        "ChildOf": [
+            "682"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1351": {
+        "ChildOf": [
+            "1384"
+        ],
+        "RelatedAttackPatterns": [
+            "624",
+            "625"
+        ]
+    },
+    "1357": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "138": {
+        "ChildOf": [
+            "707"
+        ],
+        "RelatedAttackPatterns": [
+            "15",
+            "34",
+            "105"
+        ]
+    },
+    "1384": {
+        "ChildOf": [
+            "703"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1385": {
+        "ChildOf": [
+            "346"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1386": {
+        "ChildOf": [
+            "59"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1389": {
+        "ChildOf": [
+            "704"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1390": {
+        "ChildOf": [
+            "287"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1391": {
+        "ChildOf": [
+            "1390"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1392": {
+        "ChildOf": [
+            "1391"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1393": {
+        "ChildOf": [
+            "1392"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1394": {
+        "ChildOf": [
+            "1392"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1395": {
+        "ChildOf": [
+            "1357",
+            "657"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "14": {
+        "ChildOf": [
+            "733"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "140": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": [
+            "15"
+        ]
+    },
+    "141": {
+        "ChildOf": [
+            "140"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1419": {
+        "ChildOf": [
+            "665"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "142": {
+        "ChildOf": [
+            "140"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1420": {
+        "ChildOf": [
+            "669"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1421": {
+        "ChildOf": [
+            "1420"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1422": {
+        "ChildOf": [
+            "1420"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1423": {
+        "ChildOf": [
+            "1420"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1426": {
+        "ChildOf": [
+            "707"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1427": {
+        "ChildOf": [
+            "77"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1428": {
+        "ChildOf": [
+            "319"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1429": {
+        "ChildOf": [
+            "223"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "143": {
+        "ChildOf": [
+            "140"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1431": {
+        "ChildOf": [
+            "325",
+            "201"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1434": {
+        "ChildOf": [
+            "440",
+            "665"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "144": {
+        "ChildOf": [
+            "140"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "145": {
+        "ChildOf": [
+            "140"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "146": {
+        "ChildOf": [
+            "140"
+        ],
+        "RelatedAttackPatterns": [
+            "15",
+            "6"
+        ]
+    },
+    "1461": {
+        "ChildOf": [
+            "435"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1462": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1463": {
+        "ChildOf": [
+            "1462"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1464": {
+        "ChildOf": [
+            "1462"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1465": {
+        "ChildOf": [
+            "1464"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1466": {
+        "ChildOf": [
+            "1464"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1467": {
+        "ChildOf": [
+            "1462"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1469": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "147": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": [
+            "460"
+        ]
+    },
+    "1470": {
+        "ChildOf": [
+            "923",
+            "285"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1471": {
+        "ChildOf": [
+            "436"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1472": {
+        "ChildOf": [
+            "664",
+            "284"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1473": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1474": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1475": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "1476": {
+        "ChildOf": [
+            "841"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "148": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "149": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": [
+            "468"
+        ]
+    },
+    "15": {
+        "ChildOf": [
+            "642",
+            "610"
+        ],
+        "RelatedAttackPatterns": [
+            "77",
+            "146",
+            "579",
+            "13",
+            "176",
+            "203",
+            "69",
+            "76",
+            "271",
+            "270"
+        ]
+    },
+    "150": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": [
+            "41",
+            "134",
+            "81",
+            "93"
+        ]
+    },
+    "151": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "152": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "153": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "154": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": [
+            "15"
+        ]
+    },
+    "155": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "156": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "157": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": [
+            "15"
+        ]
+    },
+    "158": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": [
+            "52",
+            "53"
+        ]
+    },
+    "159": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "160": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "161": {
+        "ChildOf": [
+            "160"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "162": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": [
+            "635"
+        ]
+    },
+    "163": {
+        "ChildOf": [
+            "162"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "164": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "165": {
+        "ChildOf": [
+            "164"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "166": {
+        "ChildOf": [
+            "159",
+            "228"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "167": {
+        "ChildOf": [
+            "159",
+            "228"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "168": {
+        "ChildOf": [
+            "159",
+            "228"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "170": {
+        "ChildOf": [
+            "707"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "172": {
+        "ChildOf": [
+            "707"
+        ],
+        "RelatedAttackPatterns": [
+            "64",
+            "120",
+            "3",
+            "267",
+            "80",
+            "78",
+            "53",
+            "52",
+            "71",
+            "72"
+        ]
+    },
+    "173": {
+        "ChildOf": [
+            "172"
+        ],
+        "RelatedAttackPatterns": [
+            "64",
+            "120",
+            "3",
+            "267",
+            "80",
+            "4",
+            "78",
+            "53",
+            "52",
+            "79",
+            "71",
+            "72"
+        ]
+    },
+    "174": {
+        "ChildOf": [
+            "172",
+            "675"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "175": {
+        "ChildOf": [
+            "172"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "176": {
+        "ChildOf": [
+            "172"
+        ],
+        "RelatedAttackPatterns": [
+            "71"
+        ]
+    },
+    "177": {
+        "ChildOf": [
+            "172"
+        ],
+        "RelatedAttackPatterns": [
+            "64",
+            "120",
+            "468",
+            "72"
+        ]
+    },
+    "178": {
+        "ChildOf": [
+            "706"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "179": {
+        "ChildOf": [
+            "696",
+            "20"
+        ],
+        "RelatedAttackPatterns": [
+            "43",
+            "3",
+            "71"
+        ]
+    },
+    "180": {
+        "ChildOf": [
+            "179"
+        ],
+        "RelatedAttackPatterns": [
+            "3",
+            "267",
+            "80",
+            "78",
+            "79",
+            "71"
+        ]
+    },
+    "181": {
+        "ChildOf": [
+            "179"
+        ],
+        "RelatedAttackPatterns": [
+            "120",
+            "3",
+            "267",
+            "80",
+            "43",
+            "78",
+            "79"
+        ]
+    },
+    "182": {
+        "ChildOf": [
+            "790"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "183": {
+        "ChildOf": [
+            "697"
+        ],
+        "RelatedAttackPatterns": [
+            "43",
+            "120",
+            "3",
+            "71"
+        ]
+    },
+    "184": {
+        "ChildOf": [
+            "693",
+            "1023"
+        ],
+        "RelatedAttackPatterns": [
+            "182",
+            "120",
+            "3",
+            "73",
+            "85",
+            "43",
+            "71",
+            "15",
+            "6"
+        ]
+    },
+    "185": {
+        "ChildOf": [
+            "697"
+        ],
+        "RelatedAttackPatterns": [
+            "15",
+            "79",
+            "6"
+        ]
+    },
+    "186": {
+        "ChildOf": [
+            "185"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "187": {
+        "ChildOf": [
+            "1023"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "188": {
+        "ChildOf": [
+            "1105",
+            "435"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "190": {
+        "ChildOf": [
+            "682"
+        ],
+        "RelatedAttackPatterns": [
+            "92"
+        ]
+    },
+    "191": {
+        "ChildOf": [
+            "682"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "192": {
+        "ChildOf": [
+            "681"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "193": {
+        "ChildOf": [
+            "682"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "194": {
+        "ChildOf": [
+            "681"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "195": {
+        "ChildOf": [
+            "681"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "196": {
+        "ChildOf": [
+            "681"
+        ],
+        "RelatedAttackPatterns": [
+            "92"
+        ]
+    },
+    "197": {
+        "ChildOf": [
+            "681"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "198": {
+        "ChildOf": [
+            "188"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "20": {
+        "ChildOf": [
+            "707"
+        ],
+        "RelatedAttackPatterns": [
+            "63",
+            "120",
+            "267",
+            "3",
+            "135",
+            "53",
+            "24",
+            "136",
+            "46",
+            "83",
+            "231",
+            "182",
+            "8",
+            "261",
+            "80",
+            "664",
+            "13",
+            "79",
+            "110",
+            "81",
+            "67",
+            "153",
+            "22",
+            "7",
+            "72",
+            "73",
+            "85",
+            "101",
+            "108",
+            "230",
+            "78",
+            "9",
+            "52",
+            "104",
+            "28",
+            "14",
+            "23",
+            "71",
+            "10",
+            "473",
+            "64",
+            "31",
+            "588",
+            "45",
+            "209",
+            "43",
+            "109",
+            "88",
+            "42",
+            "250",
+            "47"
+        ]
+    },
+    "200": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": [
+            "290",
+            "651",
+            "293",
+            "304",
+            "312",
+            "324",
+            "327",
+            "294",
+            "573",
+            "305",
+            "329",
+            "291",
+            "299",
+            "298",
+            "319",
+            "313",
+            "330",
+            "59",
+            "13",
+            "303",
+            "79",
+            "169",
+            "302",
+            "22",
+            "508",
+            "300",
+            "575",
+            "295",
+            "646",
+            "321",
+            "616",
+            "326",
+            "328",
+            "310",
+            "323",
+            "577",
+            "297",
+            "322",
+            "116",
+            "318",
+            "497",
+            "224",
+            "296",
+            "292",
+            "60",
+            "306",
+            "308",
+            "309",
+            "307",
+            "287",
+            "317",
+            "320",
+            "301",
+            "325",
+            "472",
+            "576",
+            "574",
+            "643",
+            "285"
+        ]
+    },
+    "201": {
+        "ChildOf": [
+            "200"
+        ],
+        "RelatedAttackPatterns": [
+            "621",
+            "217",
+            "618",
+            "619",
+            "12",
+            "623",
+            "612",
+            "613",
+            "622"
+        ]
+    },
+    "202": {
+        "ChildOf": [
+            "1230"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "203": {
+        "ChildOf": [
+            "200"
+        ],
+        "RelatedAttackPatterns": [
+            "189"
+        ]
+    },
+    "204": {
+        "ChildOf": [
+            "203"
+        ],
+        "RelatedAttackPatterns": [
+            "332",
+            "541",
+            "580",
+            "331"
+        ]
+    },
+    "205": {
+        "ChildOf": [
+            "203"
+        ],
+        "RelatedAttackPatterns": [
+            "541",
+            "580"
+        ]
+    },
+    "206": {
+        "ChildOf": [
+            "205"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "207": {
+        "ChildOf": [
+            "205"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "208": {
+        "ChildOf": [
+            "203"
+        ],
+        "RelatedAttackPatterns": [
+            "541",
+            "580",
+            "462"
+        ]
+    },
+    "209": {
+        "ChildOf": [
+            "755",
+            "200"
+        ],
+        "RelatedAttackPatterns": [
+            "463",
+            "54",
+            "215",
+            "7"
+        ]
+    },
+    "210": {
+        "ChildOf": [
+            "209"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "211": {
+        "ChildOf": [
+            "209"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "212": {
+        "ChildOf": [
+            "669"
+        ],
+        "RelatedAttackPatterns": [
+            "168"
+        ]
+    },
+    "213": {
+        "ChildOf": [
+            "200"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "214": {
+        "ChildOf": [
+            "497"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "215": {
+        "ChildOf": [
+            "200"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "216": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "217": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "218": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "219": {
+        "ChildOf": [
+            "552"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "22": {
+        "ChildOf": [
+            "706"
+        ],
+        "RelatedAttackPatterns": [
+            "64",
+            "126",
+            "78",
+            "79",
+            "76"
+        ]
+    },
+    "220": {
+        "ChildOf": [
+            "552"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "221": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": [
+            "81"
+        ]
+    },
+    "222": {
+        "ChildOf": [
+            "221"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "223": {
+        "ChildOf": [
+            "221"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "224": {
+        "ChildOf": [
+            "221"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "225": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "226": {
+        "ChildOf": [
+            "212",
+            "459"
+        ],
+        "RelatedAttackPatterns": [
+            "37"
+        ]
+    },
+    "228": {
+        "ChildOf": [
+            "707",
+            "703"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "229": {
+        "ChildOf": [
+            "228"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "23": {
+        "ChildOf": [
+            "22"
+        ],
+        "RelatedAttackPatterns": [
+            "76",
+            "139"
+        ]
+    },
+    "230": {
+        "ChildOf": [
+            "229"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "231": {
+        "ChildOf": [
+            "229"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "232": {
+        "ChildOf": [
+            "229"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "233": {
+        "ChildOf": [
+            "228"
+        ],
+        "RelatedAttackPatterns": [
+            "39"
+        ]
+    },
+    "234": {
+        "ChildOf": [
+            "233"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "235": {
+        "ChildOf": [
+            "233"
+        ],
+        "RelatedAttackPatterns": [
+            "460"
+        ]
+    },
+    "236": {
+        "ChildOf": [
+            "233"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "237": {
+        "ChildOf": [
+            "228"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "238": {
+        "ChildOf": [
+            "237"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "239": {
+        "ChildOf": [
+            "237"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "24": {
+        "ChildOf": [
+            "23"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "240": {
+        "ChildOf": [
+            "707",
+            "237"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "241": {
+        "ChildOf": [
+            "228"
+        ],
+        "RelatedAttackPatterns": [
+            "48"
+        ]
+    },
+    "242": {
+        "ChildOf": [
+            "1177"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "243": {
+        "ChildOf": [
+            "573",
+            "669"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "244": {
+        "ChildOf": [
+            "226"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "245": {
+        "ChildOf": [
+            "695"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "246": {
+        "ChildOf": [
+            "695"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "247": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "248": {
+        "ChildOf": [
+            "705",
+            "755"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "249": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "25": {
+        "ChildOf": [
+            "23"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "250": {
+        "ChildOf": [
+            "269",
+            "657"
+        ],
+        "RelatedAttackPatterns": [
+            "470",
+            "104",
+            "69"
+        ]
+    },
+    "252": {
+        "ChildOf": [
+            "754"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "253": {
+        "ChildOf": [
+            "754",
+            "573"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "256": {
+        "ChildOf": [
+            "522"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "257": {
+        "ChildOf": [
+            "522"
+        ],
+        "RelatedAttackPatterns": [
+            "49"
+        ]
+    },
+    "258": {
+        "ChildOf": [
+            "521",
+            "260"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "259": {
+        "ChildOf": [
+            "798"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "26": {
+        "ChildOf": [
+            "23"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "260": {
+        "ChildOf": [
+            "522"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "261": {
+        "ChildOf": [
+            "522"
+        ],
+        "RelatedAttackPatterns": [
+            "55"
+        ]
+    },
+    "262": {
+        "ChildOf": [
+            "1390",
+            "1472"
+        ],
+        "RelatedAttackPatterns": [
+            "561",
+            "49",
+            "509",
+            "560",
+            "555",
+            "70",
+            "652",
+            "55",
+            "565",
+            "16",
+            "600",
+            "653"
+        ]
+    },
+    "263": {
+        "ChildOf": [
+            "1390",
+            "1472"
+        ],
+        "RelatedAttackPatterns": [
+            "561",
+            "49",
+            "509",
+            "560",
+            "555",
+            "70",
+            "652",
+            "55",
+            "565",
+            "16",
+            "600",
+            "653"
+        ]
+    },
+    "266": {
+        "ChildOf": [
+            "269"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "267": {
+        "ChildOf": [
+            "269"
+        ],
+        "RelatedAttackPatterns": [
+            "58",
+            "634",
+            "637",
+            "648",
+            "643"
+        ]
+    },
+    "268": {
+        "ChildOf": [
+            "269"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "269": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "233",
+            "122",
+            "58"
+        ]
+    },
+    "27": {
+        "ChildOf": [
+            "23"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "270": {
+        "ChildOf": [
+            "269"
+        ],
+        "RelatedAttackPatterns": [
+            "30",
+            "17",
+            "35"
+        ]
+    },
+    "271": {
+        "ChildOf": [
+            "269"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "272": {
+        "ChildOf": [
+            "271"
+        ],
+        "RelatedAttackPatterns": [
+            "76",
+            "17",
+            "35"
+        ]
+    },
+    "273": {
+        "ChildOf": [
+            "754",
+            "271"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "274": {
+        "ChildOf": [
+            "755",
+            "269"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "276": {
+        "ChildOf": [
+            "732"
+        ],
+        "RelatedAttackPatterns": [
+            "1",
+            "127",
+            "81"
+        ]
+    },
+    "277": {
+        "ChildOf": [
+            "732"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "278": {
+        "ChildOf": [
+            "732"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "279": {
+        "ChildOf": [
+            "732"
+        ],
+        "RelatedAttackPatterns": [
+            "81"
+        ]
+    },
+    "28": {
+        "ChildOf": [
+            "23"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "280": {
+        "ChildOf": [
+            "755"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "281": {
+        "ChildOf": [
+            "732"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "282": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "17",
+            "35"
+        ]
+    },
+    "283": {
+        "ChildOf": [
+            "282"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "284": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": [
+            "502",
+            "558",
+            "562",
+            "563",
+            "578",
+            "536",
+            "19",
+            "556",
+            "550",
+            "479",
+            "551",
+            "503",
+            "478",
+            "546",
+            "552",
+            "441",
+            "564"
+        ]
+    },
+    "285": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "87",
+            "51",
+            "17",
+            "5",
+            "60",
+            "39",
+            "402",
+            "45",
+            "647",
+            "77",
+            "59",
+            "668",
+            "13",
+            "1",
+            "127",
+            "104",
+            "76"
+        ]
+    },
+    "286": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "287": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "94",
+            "57",
+            "650",
+            "593",
+            "114",
+            "151",
+            "115",
+            "633",
+            "194",
+            "22"
+        ]
+    },
+    "288": {
+        "ChildOf": [
+            "306"
+        ],
+        "RelatedAttackPatterns": [
+            "665",
+            "127"
+        ]
+    },
+    "289": {
+        "ChildOf": [
+            "1390"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "29": {
+        "ChildOf": [
+            "23"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "290": {
+        "ChildOf": [
+            "1390"
+        ],
+        "RelatedAttackPatterns": [
+            "473",
+            "60",
+            "94",
+            "476",
+            "21",
+            "461",
+            "459",
+            "59",
+            "667",
+            "22"
+        ]
+    },
+    "291": {
+        "ChildOf": [
+            "290",
+            "923"
+        ],
+        "RelatedAttackPatterns": [
+            "4"
+        ]
+    },
+    "292": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "293": {
+        "ChildOf": [
+            "290"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "294": {
+        "ChildOf": [
+            "1390"
+        ],
+        "RelatedAttackPatterns": [
+            "561",
+            "102",
+            "509",
+            "60",
+            "94",
+            "555",
+            "652",
+            "644",
+            "645",
+            "701"
+        ]
+    },
+    "295": {
+        "ChildOf": [
+            "287"
+        ],
+        "RelatedAttackPatterns": [
+            "459",
+            "475"
+        ]
+    },
+    "296": {
+        "ChildOf": [
+            "573",
+            "295"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "297": {
+        "ChildOf": [
+            "923",
+            "295"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "298": {
+        "ChildOf": [
+            "295",
+            "672"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "299": {
+        "ChildOf": [
+            "404",
+            "295"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "30": {
+        "ChildOf": [
+            "23"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "300": {
+        "ChildOf": [
+            "923"
+        ],
+        "RelatedAttackPatterns": [
+            "94",
+            "57",
+            "615",
+            "662",
+            "466",
+            "612",
+            "613",
+            "590",
+            "589"
+        ]
+    },
+    "301": {
+        "ChildOf": [
+            "1390"
+        ],
+        "RelatedAttackPatterns": [
+            "90"
+        ]
+    },
+    "302": {
+        "ChildOf": [
+            "1390",
+            "807"
+        ],
+        "RelatedAttackPatterns": [
+            "10",
+            "31",
+            "274",
+            "77",
+            "39",
+            "45",
+            "21",
+            "13"
+        ]
+    },
+    "303": {
+        "ChildOf": [
+            "1390"
+        ],
+        "RelatedAttackPatterns": [
+            "90"
+        ]
+    },
+    "304": {
+        "ChildOf": [
+            "573",
+            "303"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "305": {
+        "ChildOf": [
+            "1390"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "306": {
+        "ChildOf": [
+            "287"
+        ],
+        "RelatedAttackPatterns": [
+            "36",
+            "12",
+            "166",
+            "216",
+            "62"
+        ]
+    },
+    "307": {
+        "ChildOf": [
+            "799",
+            "1390"
+        ],
+        "RelatedAttackPatterns": [
+            "49",
+            "560",
+            "652",
+            "565",
+            "16",
+            "600",
+            "653"
+        ]
+    },
+    "308": {
+        "ChildOf": [
+            "1390",
+            "654"
+        ],
+        "RelatedAttackPatterns": [
+            "561",
+            "49",
+            "509",
+            "560",
+            "555",
+            "70",
+            "652",
+            "55",
+            "565",
+            "16",
+            "600",
+            "644",
+            "653",
+            "645"
+        ]
+    },
+    "309": {
+        "ChildOf": [
+            "1390",
+            "654"
+        ],
+        "RelatedAttackPatterns": [
+            "561",
+            "49",
+            "509",
+            "560",
+            "555",
+            "70",
+            "652",
+            "55",
+            "565",
+            "16",
+            "600",
+            "653"
+        ]
+    },
+    "31": {
+        "ChildOf": [
+            "23"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "311": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "385",
+            "387",
+            "31",
+            "384",
+            "609",
+            "388",
+            "204",
+            "158",
+            "37",
+            "386",
+            "65",
+            "477",
+            "157",
+            "383"
+        ]
+    },
+    "312": {
+        "ChildOf": [
+            "311",
+            "922"
+        ],
+        "RelatedAttackPatterns": [
+            "37"
+        ]
+    },
+    "313": {
+        "ChildOf": [
+            "312"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "314": {
+        "ChildOf": [
+            "312"
+        ],
+        "RelatedAttackPatterns": [
+            "37"
+        ]
+    },
+    "315": {
+        "ChildOf": [
+            "312"
+        ],
+        "RelatedAttackPatterns": [
+            "74",
+            "37",
+            "31",
+            "39"
+        ]
+    },
+    "316": {
+        "ChildOf": [
+            "312"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "317": {
+        "ChildOf": [
+            "312"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "318": {
+        "ChildOf": [
+            "312"
+        ],
+        "RelatedAttackPatterns": [
+            "37",
+            "65"
+        ]
+    },
+    "319": {
+        "ChildOf": [
+            "311"
+        ],
+        "RelatedAttackPatterns": [
+            "102",
+            "117",
+            "65",
+            "477",
+            "383"
+        ]
+    },
+    "32": {
+        "ChildOf": [
+            "23"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "321": {
+        "ChildOf": [
+            "798"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "322": {
+        "ChildOf": [
+            "306"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "323": {
+        "ChildOf": [
+            "344"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "324": {
+        "ChildOf": [
+            "672"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "325": {
+        "ChildOf": [
+            "573",
+            "1240"
+        ],
+        "RelatedAttackPatterns": [
+            "68"
+        ]
+    },
+    "326": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "192",
+            "20",
+            "112"
+        ]
+    },
+    "327": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "473",
+            "608",
+            "459",
+            "475",
+            "20",
+            "97",
+            "614"
+        ]
+    },
+    "328": {
+        "ChildOf": [
+            "326",
+            "327"
+        ],
+        "RelatedAttackPatterns": [
+            "461",
+            "68"
+        ]
+    },
+    "329": {
+        "ChildOf": [
+            "573",
+            "1204"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "33": {
+        "ChildOf": [
+            "23"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "330": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "59",
+            "112",
+            "485"
+        ]
+    },
+    "331": {
+        "ChildOf": [
+            "330"
+        ],
+        "RelatedAttackPatterns": [
+            "59"
+        ]
+    },
+    "332": {
+        "ChildOf": [
+            "331"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "333": {
+        "ChildOf": [
+            "331",
+            "755"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "334": {
+        "ChildOf": [
+            "330"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "335": {
+        "ChildOf": [
+            "330"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "336": {
+        "ChildOf": [
+            "335"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "337": {
+        "ChildOf": [
+            "335"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "338": {
+        "ChildOf": [
+            "330"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "339": {
+        "ChildOf": [
+            "335"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "34": {
+        "ChildOf": [
+            "23"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "340": {
+        "ChildOf": [
+            "330"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "341": {
+        "ChildOf": [
+            "340"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "342": {
+        "ChildOf": [
+            "340"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "343": {
+        "ChildOf": [
+            "340"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "344": {
+        "ChildOf": [
+            "330"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "345": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "385",
+            "141",
+            "387",
+            "384",
+            "218",
+            "388",
+            "142",
+            "148",
+            "386",
+            "665",
+            "111",
+            "701"
+        ]
+    },
+    "346": {
+        "ChildOf": [
+            "345",
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "510",
+            "385",
+            "141",
+            "387",
+            "75",
+            "60",
+            "384",
+            "388",
+            "142",
+            "21",
+            "59",
+            "89",
+            "386",
+            "160",
+            "76",
+            "111"
+        ]
+    },
+    "347": {
+        "ChildOf": [
+            "345"
+        ],
+        "RelatedAttackPatterns": [
+            "463",
+            "475"
+        ]
+    },
+    "348": {
+        "ChildOf": [
+            "345"
+        ],
+        "RelatedAttackPatterns": [
+            "141",
+            "73",
+            "85",
+            "142",
+            "76"
+        ]
+    },
+    "349": {
+        "ChildOf": [
+            "345"
+        ],
+        "RelatedAttackPatterns": [
+            "142",
+            "141",
+            "75"
+        ]
+    },
+    "35": {
+        "ChildOf": [
+            "23"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "350": {
+        "ChildOf": [
+            "290",
+            "807"
+        ],
+        "RelatedAttackPatterns": [
+            "89",
+            "142",
+            "73",
+            "275"
+        ]
+    },
+    "351": {
+        "ChildOf": [
+            "345"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "352": {
+        "ChildOf": [
+            "345"
+        ],
+        "RelatedAttackPatterns": [
+            "467",
+            "62",
+            "111",
+            "462"
+        ]
+    },
+    "353": {
+        "ChildOf": [
+            "345"
+        ],
+        "RelatedAttackPatterns": [
+            "389",
+            "75",
+            "39",
+            "74",
+            "13",
+            "14",
+            "665"
+        ]
+    },
+    "354": {
+        "ChildOf": [
+            "754",
+            "345"
+        ],
+        "RelatedAttackPatterns": [
+            "463",
+            "75",
+            "145"
+        ]
+    },
+    "356": {
+        "ChildOf": [
+            "285"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "357": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "358": {
+        "ChildOf": [
+            "573",
+            "693"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "359": {
+        "ChildOf": [
+            "200"
+        ],
+        "RelatedAttackPatterns": [
+            "498",
+            "464",
+            "508",
+            "467"
+        ]
+    },
+    "36": {
+        "ChildOf": [
+            "22"
+        ],
+        "RelatedAttackPatterns": [
+            "597"
+        ]
+    },
+    "360": {
+        "ChildOf": [
+            "345"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "362": {
+        "ChildOf": [
+            "662"
+        ],
+        "RelatedAttackPatterns": [
+            "26",
+            "29"
+        ]
+    },
+    "363": {
+        "ChildOf": [
+            "367"
+        ],
+        "RelatedAttackPatterns": [
+            "26"
+        ]
+    },
+    "364": {
+        "ChildOf": [
+            "362"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "365": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "366": {
+        "ChildOf": [
+            "362"
+        ],
+        "RelatedAttackPatterns": [
+            "26",
+            "29"
+        ]
+    },
+    "367": {
+        "ChildOf": [
+            "362"
+        ],
+        "RelatedAttackPatterns": [
+            "29",
+            "27"
+        ]
+    },
+    "368": {
+        "ChildOf": [
+            "362"
+        ],
+        "RelatedAttackPatterns": [
+            "26",
+            "29"
+        ]
+    },
+    "369": {
+        "ChildOf": [
+            "682"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "37": {
+        "ChildOf": [
+            "160",
+            "36"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "370": {
+        "ChildOf": [
+            "299"
+        ],
+        "RelatedAttackPatterns": [
+            "26",
+            "29"
+        ]
+    },
+    "372": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": [
+            "140",
+            "74"
+        ]
+    },
+    "373": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "374": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "375": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "377": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": [
+            "155",
+            "149"
+        ]
+    },
+    "378": {
+        "ChildOf": [
+            "377"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "379": {
+        "ChildOf": [
+            "377"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "38": {
+        "ChildOf": [
+            "36"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "382": {
+        "ChildOf": [
+            "705"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "383": {
+        "ChildOf": [
+            "695"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "384": {
+        "ChildOf": [
+            "1462",
+            "610"
+        ],
+        "RelatedAttackPatterns": [
+            "31",
+            "60",
+            "39",
+            "21",
+            "59",
+            "196",
+            "61"
+        ]
+    },
+    "385": {
+        "ChildOf": [
+            "514"
+        ],
+        "RelatedAttackPatterns": [
+            "462"
+        ]
+    },
+    "386": {
+        "ChildOf": [
+            "706"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "39": {
+        "ChildOf": [
+            "36"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "390": {
+        "ChildOf": [
+            "755"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "391": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "392": {
+        "ChildOf": [
+            "755",
+            "684"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "393": {
+        "ChildOf": [
+            "703",
+            "684"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "394": {
+        "ChildOf": [
+            "754"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "395": {
+        "ChildOf": [
+            "705",
+            "755"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "396": {
+        "ChildOf": [
+            "221",
+            "705",
+            "755"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "397": {
+        "ChildOf": [
+            "221",
+            "705",
+            "703"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "40": {
+        "ChildOf": [
+            "36"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "400": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": [
+            "147",
+            "227",
+            "492"
+        ]
+    },
+    "401": {
+        "ChildOf": [
+            "772"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "402": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "403": {
+        "ChildOf": [
+            "402"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "404": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": [
+            "131",
+            "666",
+            "496",
+            "495",
+            "125",
+            "130",
+            "494"
+        ]
+    },
+    "405": {
+        "ChildOf": [
+            "400"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "406": {
+        "ChildOf": [
+            "405"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "407": {
+        "ChildOf": [
+            "405"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "408": {
+        "ChildOf": [
+            "696",
+            "405"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "409": {
+        "ChildOf": [
+            "405"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "41": {
+        "ChildOf": [
+            "706"
+        ],
+        "RelatedAttackPatterns": [
+            "3"
+        ]
+    },
+    "410": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "412": {
+        "ChildOf": [
+            "667"
+        ],
+        "RelatedAttackPatterns": [
+            "25"
+        ]
+    },
+    "413": {
+        "ChildOf": [
+            "667"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "414": {
+        "ChildOf": [
+            "667"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "415": {
+        "ChildOf": [
+            "1341",
+            "666",
+            "825"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "416": {
+        "ChildOf": [
+            "825"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "419": {
+        "ChildOf": [
+            "923"
+        ],
+        "RelatedAttackPatterns": [
+            "383"
+        ]
+    },
+    "42": {
+        "ChildOf": [
+            "41",
+            "162"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "420": {
+        "ChildOf": [
+            "923"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "421": {
+        "ChildOf": [
+            "420",
+            "362"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "422": {
+        "ChildOf": [
+            "420",
+            "360"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "423": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "424": {
+        "ChildOf": [
+            "693",
+            "638"
+        ],
+        "RelatedAttackPatterns": [
+            "127",
+            "554"
+        ]
+    },
+    "425": {
+        "ChildOf": [
+            "862",
+            "288",
+            "424"
+        ],
+        "RelatedAttackPatterns": [
+            "87",
+            "144",
+            "668",
+            "127",
+            "143"
+        ]
+    },
+    "426": {
+        "ChildOf": [
+            "642",
+            "673"
+        ],
+        "RelatedAttackPatterns": [
+            "38"
+        ]
+    },
+    "427": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": [
+            "471",
+            "38"
+        ]
+    },
+    "428": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "43": {
+        "ChildOf": [
+            "42",
+            "163"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "430": {
+        "ChildOf": [
+            "691"
+        ],
+        "RelatedAttackPatterns": [
+            "11"
+        ]
+    },
+    "431": {
+        "ChildOf": [
+            "691"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "432": {
+        "ChildOf": [
+            "364"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "433": {
+        "ChildOf": [
+            "219"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "434": {
+        "ChildOf": [
+            "669"
+        ],
+        "RelatedAttackPatterns": [
+            "1"
+        ]
+    },
+    "435": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "436": {
+        "ChildOf": [
+            "435"
+        ],
+        "RelatedAttackPatterns": [
+            "273",
+            "34",
+            "105"
+        ]
+    },
+    "437": {
+        "ChildOf": [
+            "436"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "439": {
+        "ChildOf": [
+            "435"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "44": {
+        "ChildOf": [
+            "41"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "440": {
+        "ChildOf": [
+            "684"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "441": {
+        "ChildOf": [
+            "610"
+        ],
+        "RelatedAttackPatterns": [
+            "219",
+            "465"
+        ]
+    },
+    "443": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "444": {
+        "ChildOf": [
+            "436"
+        ],
+        "RelatedAttackPatterns": [
+            "273",
+            "33"
+        ]
+    },
+    "446": {
+        "ChildOf": [
+            "684"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "447": {
+        "ChildOf": [
+            "671",
+            "446"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "448": {
+        "ChildOf": [
+            "446"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "449": {
+        "ChildOf": [
+            "446"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "45": {
+        "ChildOf": [
+            "165",
+            "44"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "450": {
+        "ChildOf": [
+            "357"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "451": {
+        "ChildOf": [
+            "221",
+            "684"
+        ],
+        "RelatedAttackPatterns": [
+            "98",
+            "173",
+            "154",
+            "164",
+            "163"
+        ]
+    },
+    "453": {
+        "ChildOf": [
+            "1188"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "454": {
+        "ChildOf": [
+            "1419"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "455": {
+        "ChildOf": [
+            "636",
+            "665",
+            "705"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "456": {
+        "ChildOf": [
+            "909"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "457": {
+        "ChildOf": [
+            "908"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "458": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "459": {
+        "ChildOf": [
+            "404"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "46": {
+        "ChildOf": [
+            "41",
+            "162"
+        ],
+        "RelatedAttackPatterns": [
+            "649"
+        ]
+    },
+    "460": {
+        "ChildOf": [
+            "459",
+            "755"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "462": {
+        "ChildOf": [
+            "694"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "463": {
+        "ChildOf": [
+            "707"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "464": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "466": {
+        "ChildOf": [
+            "119"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "467": {
+        "ChildOf": [
+            "131"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "468": {
+        "ChildOf": [
+            "682"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "469": {
+        "ChildOf": [
+            "682"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "47": {
+        "ChildOf": [
+            "41"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "470": {
+        "ChildOf": [
+            "913",
+            "610"
+        ],
+        "RelatedAttackPatterns": [
+            "138"
+        ]
+    },
+    "471": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": [
+            "385",
+            "387",
+            "384",
+            "388",
+            "386"
+        ]
+    },
+    "472": {
+        "ChildOf": [
+            "642",
+            "471"
+        ],
+        "RelatedAttackPatterns": [
+            "226",
+            "31",
+            "146",
+            "39"
+        ]
+    },
+    "473": {
+        "ChildOf": [
+            "471"
+        ],
+        "RelatedAttackPatterns": [
+            "77"
+        ]
+    },
+    "474": {
+        "ChildOf": [
+            "758"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "475": {
+        "ChildOf": [
+            "573"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "476": {
+        "ChildOf": [
+            "754",
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "477": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "478": {
+        "ChildOf": [
+            "1023"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "479": {
+        "ChildOf": [
+            "828",
+            "663"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "48": {
+        "ChildOf": [
+            "41"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "480": {
+        "ChildOf": [
+            "670"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "481": {
+        "ChildOf": [
+            "480"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "482": {
+        "ChildOf": [
+            "480"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "483": {
+        "ChildOf": [
+            "670"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "484": {
+        "ChildOf": [
+            "710",
+            "670"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "486": {
+        "ChildOf": [
+            "1025"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "487": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "488": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": [
+            "60",
+            "59"
+        ]
+    },
+    "489": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": [
+            "121",
+            "661"
+        ]
+    },
+    "49": {
+        "ChildOf": [
+            "41",
+            "162"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "491": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "492": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "493": {
+        "ChildOf": [
+            "732"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "494": {
+        "ChildOf": [
+            "669",
+            "345"
+        ],
+        "RelatedAttackPatterns": [
+            "187",
+            "693",
+            "533",
+            "657",
+            "691",
+            "692",
+            "186",
+            "538",
+            "662",
+            "695",
+            "185",
+            "184"
+        ]
+    },
+    "495": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "496": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "497": {
+        "ChildOf": [
+            "200"
+        ],
+        "RelatedAttackPatterns": [
+            "694",
+            "170"
+        ]
+    },
+    "498": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "499": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "5": {
+        "ChildOf": [
+            "319"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "50": {
+        "ChildOf": [
+            "41",
+            "161"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "500": {
+        "ChildOf": [
+            "493"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "501": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "502": {
+        "ChildOf": [
+            "913"
+        ],
+        "RelatedAttackPatterns": [
+            "586"
+        ]
+    },
+    "506": {
+        "ChildOf": [
+            "912"
+        ],
+        "RelatedAttackPatterns": [
+            "448",
+            "442",
+            "636"
+        ]
+    },
+    "507": {
+        "ChildOf": [
+            "506"
+        ],
+        "RelatedAttackPatterns": [
+            "698"
+        ]
+    },
+    "508": {
+        "ChildOf": [
+            "507"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "509": {
+        "ChildOf": [
+            "507"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "51": {
+        "ChildOf": [
+            "41"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "510": {
+        "ChildOf": [
+            "506"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "511": {
+        "ChildOf": [
+            "506"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "512": {
+        "ChildOf": [
+            "506"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "514": {
+        "ChildOf": [
+            "1229"
+        ],
+        "RelatedAttackPatterns": [
+            "463"
+        ]
+    },
+    "515": {
+        "ChildOf": [
+            "514"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "516": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "52": {
+        "ChildOf": [
+            "41",
+            "163"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "520": {
+        "ChildOf": [
+            "266"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "521": {
+        "ChildOf": [
+            "1391"
+        ],
+        "RelatedAttackPatterns": [
+            "561",
+            "49",
+            "509",
+            "555",
+            "70",
+            "55",
+            "565",
+            "16",
+            "112"
+        ]
+    },
+    "522": {
+        "ChildOf": [
+            "1390",
+            "668"
+        ],
+        "RelatedAttackPatterns": [
+            "561",
+            "102",
+            "509",
+            "50",
+            "560",
+            "555",
+            "652",
+            "551",
+            "474",
+            "600",
+            "644",
+            "653",
+            "645"
+        ]
+    },
+    "523": {
+        "ChildOf": [
+            "522"
+        ],
+        "RelatedAttackPatterns": [
+            "102"
+        ]
+    },
+    "524": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": [
+            "204"
+        ]
+    },
+    "525": {
+        "ChildOf": [
+            "524"
+        ],
+        "RelatedAttackPatterns": [
+            "37"
+        ]
+    },
+    "526": {
+        "ChildOf": [
+            "312"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "527": {
+        "ChildOf": [
+            "552"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "528": {
+        "ChildOf": [
+            "552"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "529": {
+        "ChildOf": [
+            "552"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "53": {
+        "ChildOf": [
+            "165",
+            "41"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "530": {
+        "ChildOf": [
+            "552"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "531": {
+        "ChildOf": [
+            "540"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "532": {
+        "ChildOf": [
+            "538"
+        ],
+        "RelatedAttackPatterns": [
+            "215"
+        ]
+    },
+    "533": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "534": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "535": {
+        "ChildOf": [
+            "211"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "536": {
+        "ChildOf": [
+            "211"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "537": {
+        "ChildOf": [
+            "211"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "538": {
+        "ChildOf": [
+            "200"
+        ],
+        "RelatedAttackPatterns": [
+            "95"
+        ]
+    },
+    "539": {
+        "ChildOf": [
+            "552"
+        ],
+        "RelatedAttackPatterns": [
+            "31",
+            "60",
+            "39",
+            "21",
+            "59"
+        ]
+    },
+    "54": {
+        "ChildOf": [
+            "41",
+            "162"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "540": {
+        "ChildOf": [
+            "538"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "541": {
+        "ChildOf": [
+            "540"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "542": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "543": {
+        "ChildOf": [
+            "820"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "544": {
+        "ChildOf": [
+            "755"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "545": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "546": {
+        "ChildOf": [
+            "1078"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "547": {
+        "ChildOf": [
+            "1078"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "548": {
+        "ChildOf": [
+            "497"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "549": {
+        "ChildOf": [
+            "522"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "55": {
+        "ChildOf": [
+            "41"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "550": {
+        "ChildOf": [
+            "209"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "551": {
+        "ChildOf": [
+            "696",
+            "863"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "552": {
+        "ChildOf": [
+            "285",
+            "668"
+        ],
+        "RelatedAttackPatterns": [
+            "150",
+            "639"
+        ]
+    },
+    "553": {
+        "ChildOf": [
+            "552"
+        ],
+        "RelatedAttackPatterns": [
+            "650"
+        ]
+    },
+    "554": {
+        "ChildOf": [
+            "1173"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "555": {
+        "ChildOf": [
+            "260"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "556": {
+        "ChildOf": [
+            "266"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "558": {
+        "ChildOf": [
+            "663"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "56": {
+        "ChildOf": [
+            "41",
+            "155"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "560": {
+        "ChildOf": [
+            "687"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "561": {
+        "ChildOf": [
+            "1164"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "562": {
+        "ChildOf": [
+            "758"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "563": {
+        "ChildOf": [
+            "1164"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "564": {
+        "ChildOf": [
+            "89"
+        ],
+        "RelatedAttackPatterns": [
+            "109"
+        ]
+    },
+    "565": {
+        "ChildOf": [
+            "642",
+            "602"
+        ],
+        "RelatedAttackPatterns": [
+            "226",
+            "31",
+            "39"
+        ]
+    },
+    "566": {
+        "ChildOf": [
+            "639"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "567": {
+        "ChildOf": [
+            "820"
+        ],
+        "RelatedAttackPatterns": [
+            "25"
+        ]
+    },
+    "568": {
+        "ChildOf": [
+            "573",
+            "459"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "57": {
+        "ChildOf": [
+            "41"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "570": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "571": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "572": {
+        "ChildOf": [
+            "821"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "573": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "574": {
+        "ChildOf": [
+            "695",
+            "821"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "575": {
+        "ChildOf": [
+            "695"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "576": {
+        "ChildOf": [
+            "695"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "577": {
+        "ChildOf": [
+            "695"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "578": {
+        "ChildOf": [
+            "695"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "579": {
+        "ChildOf": [
+            "573"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "58": {
+        "ChildOf": [
+            "41"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "580": {
+        "ChildOf": [
+            "573",
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "581": {
+        "ChildOf": [
+            "573",
+            "697"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "582": {
+        "ChildOf": [
+            "732"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "583": {
+        "ChildOf": [
+            "732"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "584": {
+        "ChildOf": [
+            "705"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "585": {
+        "ChildOf": [
+            "1071"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "586": {
+        "ChildOf": [
+            "1076"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "587": {
+        "ChildOf": [
+            "758",
+            "344"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "588": {
+        "ChildOf": [
+            "758",
+            "704"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "589": {
+        "ChildOf": [
+            "474"
+        ],
+        "RelatedAttackPatterns": [
+            "96"
+        ]
+    },
+    "59": {
+        "ChildOf": [
+            "706"
+        ],
+        "RelatedAttackPatterns": [
+            "76",
+            "17",
+            "35",
+            "132"
+        ]
+    },
+    "590": {
+        "ChildOf": [
+            "762"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "591": {
+        "ChildOf": [
+            "413"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "592": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "593": {
+        "ChildOf": [
+            "666",
+            "1390"
+        ],
+        "RelatedAttackPatterns": [
+            "94"
+        ]
+    },
+    "594": {
+        "ChildOf": [
+            "1076"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "595": {
+        "ChildOf": [
+            "1025"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "596": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "597": {
+        "ChildOf": [
+            "480",
+            "595"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "598": {
+        "ChildOf": [
+            "201"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "599": {
+        "ChildOf": [
+            "295"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "6": {
+        "ChildOf": [
+            "334"
+        ],
+        "RelatedAttackPatterns": [
+            "21",
+            "59"
+        ]
+    },
+    "600": {
+        "ChildOf": [
+            "248"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "601": {
+        "ChildOf": [
+            "610"
+        ],
+        "RelatedAttackPatterns": [
+            "178"
+        ]
+    },
+    "602": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "385",
+            "387",
+            "31",
+            "384",
+            "388",
+            "21",
+            "207",
+            "202",
+            "386",
+            "162",
+            "208",
+            "383"
+        ]
+    },
+    "603": {
+        "ChildOf": [
+            "602",
+            "1390"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "605": {
+        "ChildOf": [
+            "666",
+            "675"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "606": {
+        "ChildOf": [
+            "1284"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "607": {
+        "ChildOf": [
+            "471"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "608": {
+        "ChildOf": [
+            "732"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "609": {
+        "ChildOf": [
+            "667"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "61": {
+        "ChildOf": [
+            "59"
+        ],
+        "RelatedAttackPatterns": [
+            "27"
+        ]
+    },
+    "610": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": [
+            "219"
+        ]
+    },
+    "611": {
+        "ChildOf": [
+            "610"
+        ],
+        "RelatedAttackPatterns": [
+            "221"
+        ]
+    },
+    "612": {
+        "ChildOf": [
+            "1230"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "613": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "614": {
+        "ChildOf": [
+            "319"
+        ],
+        "RelatedAttackPatterns": [
+            "102"
+        ]
+    },
+    "615": {
+        "ChildOf": [
+            "540"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "616": {
+        "ChildOf": [
+            "345"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "617": {
+        "ChildOf": [
+            "705"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "618": {
+        "ChildOf": [
+            "749"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "619": {
+        "ChildOf": [
+            "402"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "62": {
+        "ChildOf": [
+            "59"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "620": {
+        "ChildOf": [
+            "1390"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "621": {
+        "ChildOf": [
+            "914"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "622": {
+        "ChildOf": [
+            "20"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "623": {
+        "ChildOf": [
+            "267"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "624": {
+        "ChildOf": [
+            "77"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "625": {
+        "ChildOf": [
+            "185"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "626": {
+        "ChildOf": [
+            "147",
+            "436"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "627": {
+        "ChildOf": [
+            "914"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "628": {
+        "ChildOf": [
+            "573"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "636": {
+        "ChildOf": [
+            "755",
+            "657"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "637": {
+        "ChildOf": [
+            "657"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "638": {
+        "ChildOf": [
+            "862",
+            "657"
+        ],
+        "RelatedAttackPatterns": [
+            "104"
+        ]
+    },
+    "639": {
+        "ChildOf": [
+            "863"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "64": {
+        "ChildOf": [
+            "59"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "640": {
+        "ChildOf": [
+            "1390"
+        ],
+        "RelatedAttackPatterns": [
+            "50"
+        ]
+    },
+    "641": {
+        "ChildOf": [
+            "99"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "642": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": [
+            "21",
+            "31"
+        ]
+    },
+    "643": {
+        "ChildOf": [
+            "91",
+            "943"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "644": {
+        "ChildOf": [
+            "116"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "645": {
+        "ChildOf": [
+            "287"
+        ],
+        "RelatedAttackPatterns": [
+            "2"
+        ]
+    },
+    "646": {
+        "ChildOf": [
+            "345"
+        ],
+        "RelatedAttackPatterns": [
+            "209"
+        ]
+    },
+    "647": {
+        "ChildOf": [
+            "863",
+            "180"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "648": {
+        "ChildOf": [
+            "269"
+        ],
+        "RelatedAttackPatterns": [
+            "107",
+            "234"
+        ]
+    },
+    "649": {
+        "ChildOf": [
+            "345"
+        ],
+        "RelatedAttackPatterns": [
+            "463"
+        ]
+    },
+    "65": {
+        "ChildOf": [
+            "59"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "650": {
+        "ChildOf": [
+            "436"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "651": {
+        "ChildOf": [
+            "538"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "652": {
+        "ChildOf": [
+            "91",
+            "943"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "653": {
+        "ChildOf": [
+            "693",
+            "657"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "654": {
+        "ChildOf": [
+            "693",
+            "657"
+        ],
+        "RelatedAttackPatterns": [
+            "49",
+            "560",
+            "274",
+            "70",
+            "652",
+            "55",
+            "565",
+            "16",
+            "600",
+            "653"
+        ]
+    },
+    "655": {
+        "ChildOf": [
+            "693",
+            "657"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "656": {
+        "ChildOf": [
+            "693",
+            "657"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "657": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "66": {
+        "ChildOf": [
+            "706"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "662": {
+        "ChildOf": [
+            "664",
+            "691"
+        ],
+        "RelatedAttackPatterns": [
+            "26",
+            "27",
+            "29",
+            "25"
+        ]
+    },
+    "663": {
+        "ChildOf": [
+            "662"
+        ],
+        "RelatedAttackPatterns": [
+            "29"
+        ]
+    },
+    "664": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": [
+            "60",
+            "21",
+            "196",
+            "62",
+            "61"
+        ]
+    },
+    "665": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": [
+            "26",
+            "29"
+        ]
+    },
+    "666": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "667": {
+        "ChildOf": [
+            "662"
+        ],
+        "RelatedAttackPatterns": [
+            "26",
+            "27",
+            "25"
+        ]
+    },
+    "668": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "669": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "67": {
+        "ChildOf": [
+            "66"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "670": {
+        "ChildOf": [
+            "691"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "671": {
+        "ChildOf": [
+            "657"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "672": {
+        "ChildOf": [
+            "666"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "673": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "674": {
+        "ChildOf": [
+            "834"
+        ],
+        "RelatedAttackPatterns": [
+            "230",
+            "231"
+        ]
+    },
+    "675": {
+        "ChildOf": [
+            "573"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "676": {
+        "ChildOf": [
+            "1177"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "680": {
+        "ChildOf": [
+            "190"
+        ],
+        "RelatedAttackPatterns": [
+            "10",
+            "8",
+            "45",
+            "100",
+            "24",
+            "9",
+            "46",
+            "14",
+            "47",
+            "67",
+            "92"
+        ]
+    },
+    "681": {
+        "ChildOf": [
+            "704"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "682": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": [
+            "128",
+            "129"
+        ]
+    },
+    "683": {
+        "ChildOf": [
+            "628"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "684": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "685": {
+        "ChildOf": [
+            "628"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "686": {
+        "ChildOf": [
+            "628"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "687": {
+        "ChildOf": [
+            "628"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "688": {
+        "ChildOf": [
+            "628"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "689": {
+        "ChildOf": [
+            "362"
+        ],
+        "RelatedAttackPatterns": [
+            "26",
+            "27"
+        ]
+    },
+    "69": {
+        "ChildOf": [
+            "66"
+        ],
+        "RelatedAttackPatterns": [
+            "168"
+        ]
+    },
+    "690": {
+        "ChildOf": [
+            "252"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "691": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": [
+            "29"
+        ]
+    },
+    "692": {
+        "ChildOf": [
+            "184"
+        ],
+        "RelatedAttackPatterns": [
+            "120",
+            "267",
+            "85",
+            "80",
+            "71"
+        ]
+    },
+    "693": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": [
+            "87",
+            "51",
+            "17",
+            "237",
+            "36",
+            "480",
+            "57",
+            "74",
+            "59",
+            "668",
+            "107",
+            "1",
+            "127",
+            "20",
+            "65",
+            "477",
+            "22"
+        ]
+    },
+    "694": {
+        "ChildOf": [
+            "573",
+            "99"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "695": {
+        "ChildOf": [
+            "573"
+        ],
+        "RelatedAttackPatterns": [
+            "36"
+        ]
+    },
+    "696": {
+        "ChildOf": [
+            "691"
+        ],
+        "RelatedAttackPatterns": [
+            "463"
+        ]
+    },
+    "697": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": [
+            "120",
+            "267",
+            "3",
+            "53",
+            "24",
+            "46",
+            "182",
+            "8",
+            "80",
+            "79",
+            "15",
+            "67",
+            "41",
+            "6",
+            "7",
+            "73",
+            "78",
+            "9",
+            "52",
+            "14",
+            "71",
+            "10",
+            "64",
+            "45",
+            "43",
+            "88",
+            "47",
+            "92",
+            "44"
+        ]
+    },
+    "698": {
+        "ChildOf": [
+            "670",
+            "705"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "7": {
+        "ChildOf": [
+            "756"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "703": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "704": {
+        "ChildOf": [
+            "1474"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "705": {
+        "ChildOf": [
+            "691"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "706": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": [
+            "159",
+            "48",
+            "641",
+            "177"
+        ]
+    },
+    "707": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": [
+            "64",
+            "3",
+            "468",
+            "7",
+            "43",
+            "78",
+            "276",
+            "53",
+            "278",
+            "84",
+            "52",
+            "250",
+            "79",
+            "83",
+            "277",
+            "279"
+        ]
+    },
+    "708": {
+        "ChildOf": [
+            "282"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "71": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "710": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "72": {
+        "ChildOf": [
+            "66"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "73": {
+        "ChildOf": [
+            "642",
+            "610"
+        ],
+        "RelatedAttackPatterns": [
+            "64",
+            "267",
+            "80",
+            "78",
+            "13",
+            "79",
+            "76",
+            "72"
+        ]
+    },
+    "732": {
+        "ChildOf": [
+            "285",
+            "668"
+        ],
+        "RelatedAttackPatterns": [
+            "17",
+            "60",
+            "642",
+            "61",
+            "234",
+            "1",
+            "127",
+            "180",
+            "206",
+            "62",
+            "122"
+        ]
+    },
+    "733": {
+        "ChildOf": [
+            "1038"
+        ],
+        "RelatedAttackPatterns": [
+            "10",
+            "8",
+            "24",
+            "9",
+            "46"
+        ]
+    },
+    "74": {
+        "ChildOf": [
+            "707"
+        ],
+        "RelatedAttackPatterns": [
+            "120",
+            "267",
+            "3",
+            "135",
+            "273",
+            "84",
+            "53",
+            "105",
+            "24",
+            "46",
+            "83",
+            "34",
+            "8",
+            "80",
+            "13",
+            "79",
+            "67",
+            "72",
+            "6",
+            "7",
+            "51",
+            "101",
+            "108",
+            "78",
+            "9",
+            "52",
+            "28",
+            "14",
+            "71",
+            "76",
+            "10",
+            "64",
+            "45",
+            "43",
+            "42",
+            "250",
+            "47"
+        ]
+    },
+    "749": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "500"
+        ]
+    },
+    "75": {
+        "ChildOf": [
+            "74"
+        ],
+        "RelatedAttackPatterns": [
+            "81",
+            "93"
+        ]
+    },
+    "754": {
+        "ChildOf": [
+            "703"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "755": {
+        "ChildOf": [
+            "703"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "756": {
+        "ChildOf": [
+            "755"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "757": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": [
+            "606",
+            "220",
+            "620"
+        ]
+    },
+    "758": {
+        "ChildOf": [
+            "710"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "759": {
+        "ChildOf": [
+            "916"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "76": {
+        "ChildOf": [
+            "75"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "760": {
+        "ChildOf": [
+            "916"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "761": {
+        "ChildOf": [
+            "763"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "762": {
+        "ChildOf": [
+            "763"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "763": {
+        "ChildOf": [
+            "404"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "764": {
+        "ChildOf": [
+            "675",
+            "667"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "765": {
+        "ChildOf": [
+            "675",
+            "667"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "766": {
+        "ChildOf": [
+            "1061",
+            "732"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "767": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "768": {
+        "ChildOf": [
+            "705"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "769": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "77": {
+        "ChildOf": [
+            "74"
+        ],
+        "RelatedAttackPatterns": [
+            "75",
+            "40",
+            "43",
+            "183",
+            "136",
+            "15",
+            "248",
+            "76"
+        ]
+    },
+    "770": {
+        "ChildOf": [
+            "665",
+            "400"
+        ],
+        "RelatedAttackPatterns": [
+            "493",
+            "488",
+            "130",
+            "231",
+            "469",
+            "229",
+            "486",
+            "496",
+            "197",
+            "494",
+            "230",
+            "482",
+            "489",
+            "125",
+            "487",
+            "147",
+            "491",
+            "495",
+            "528",
+            "490"
+        ]
+    },
+    "771": {
+        "ChildOf": [
+            "400"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "772": {
+        "ChildOf": [
+            "404"
+        ],
+        "RelatedAttackPatterns": [
+            "469"
+        ]
+    },
+    "773": {
+        "ChildOf": [
+            "771"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "774": {
+        "ChildOf": [
+            "770"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "775": {
+        "ChildOf": [
+            "772"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "776": {
+        "ChildOf": [
+            "674",
+            "405"
+        ],
+        "RelatedAttackPatterns": [
+            "197"
+        ]
+    },
+    "777": {
+        "ChildOf": [
+            "625"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "778": {
+        "ChildOf": [
+            "223"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "779": {
+        "ChildOf": [
+            "400"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "78": {
+        "ChildOf": [
+            "77"
+        ],
+        "RelatedAttackPatterns": [
+            "108",
+            "43",
+            "88",
+            "15",
+            "6"
+        ]
+    },
+    "780": {
+        "ChildOf": [
+            "327"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "781": {
+        "ChildOf": [
+            "1285"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "782": {
+        "ChildOf": [
+            "749"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "783": {
+        "ChildOf": [
+            "670"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "784": {
+        "ChildOf": [
+            "565",
+            "807"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "785": {
+        "ChildOf": [
+            "676",
+            "787"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "786": {
+        "ChildOf": [
+            "119"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "787": {
+        "ChildOf": [
+            "119"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "788": {
+        "ChildOf": [
+            "119"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "789": {
+        "ChildOf": [
+            "770"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "79": {
+        "ChildOf": [
+            "74"
+        ],
+        "RelatedAttackPatterns": [
+            "63",
+            "588",
+            "591",
+            "85",
+            "209",
+            "592"
+        ]
+    },
+    "790": {
+        "ChildOf": [
+            "138"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "791": {
+        "ChildOf": [
+            "790"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "792": {
+        "ChildOf": [
+            "791"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "793": {
+        "ChildOf": [
+            "792"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "794": {
+        "ChildOf": [
+            "792"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "795": {
+        "ChildOf": [
+            "791"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "796": {
+        "ChildOf": [
+            "795"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "797": {
+        "ChildOf": [
+            "795"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "798": {
+        "ChildOf": [
+            "1391",
+            "344",
+            "671"
+        ],
+        "RelatedAttackPatterns": [
+            "70",
+            "191"
+        ]
+    },
+    "799": {
+        "ChildOf": [
+            "691"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "8": {
+        "ChildOf": [
+            "668"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "80": {
+        "ChildOf": [
+            "79"
+        ],
+        "RelatedAttackPatterns": [
+            "32",
+            "18",
+            "193",
+            "86"
+        ]
+    },
+    "804": {
+        "ChildOf": [
+            "1390",
+            "863"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "805": {
+        "ChildOf": [
+            "119"
+        ],
+        "RelatedAttackPatterns": [
+            "100",
+            "256"
+        ]
+    },
+    "806": {
+        "ChildOf": [
+            "805"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "807": {
+        "ChildOf": [
+            "693"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "81": {
+        "ChildOf": [
+            "79"
+        ],
+        "RelatedAttackPatterns": [
+            "198"
+        ]
+    },
+    "82": {
+        "ChildOf": [
+            "83"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "820": {
+        "ChildOf": [
+            "662"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "821": {
+        "ChildOf": [
+            "662"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "822": {
+        "ChildOf": [
+            "119"
+        ],
+        "RelatedAttackPatterns": [
+            "129"
+        ]
+    },
+    "823": {
+        "ChildOf": [
+            "119"
+        ],
+        "RelatedAttackPatterns": [
+            "129"
+        ]
+    },
+    "824": {
+        "ChildOf": [
+            "119"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "825": {
+        "ChildOf": [
+            "119",
+            "672"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "826": {
+        "ChildOf": [
+            "666"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "827": {
+        "ChildOf": [
+            "706",
+            "829"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "828": {
+        "ChildOf": [
+            "364"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "829": {
+        "ChildOf": [
+            "669"
+        ],
+        "RelatedAttackPatterns": [
+            "538",
+            "263",
+            "660",
+            "698",
+            "251",
+            "175",
+            "549",
+            "228",
+            "695",
+            "252",
+            "640",
+            "253",
+            "201"
+        ]
+    },
+    "83": {
+        "ChildOf": [
+            "79"
+        ],
+        "RelatedAttackPatterns": [
+            "244",
+            "243",
+            "588"
+        ]
+    },
+    "830": {
+        "ChildOf": [
+            "829"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "831": {
+        "ChildOf": [
+            "364"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "832": {
+        "ChildOf": [
+            "667"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "833": {
+        "ChildOf": [
+            "667"
+        ],
+        "RelatedAttackPatterns": [
+            "25"
+        ]
+    },
+    "834": {
+        "ChildOf": [
+            "691"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "835": {
+        "ChildOf": [
+            "834"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "836": {
+        "ChildOf": [
+            "1390"
+        ],
+        "RelatedAttackPatterns": [
+            "652",
+            "644"
+        ]
+    },
+    "837": {
+        "ChildOf": [
+            "799"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "838": {
+        "ChildOf": [
+            "116"
+        ],
+        "RelatedAttackPatterns": [
+            "468"
+        ]
+    },
+    "839": {
+        "ChildOf": [
+            "1284",
+            "1023"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "84": {
+        "ChildOf": [
+            "79"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "841": {
+        "ChildOf": [
+            "691"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "842": {
+        "ChildOf": [
+            "286"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "843": {
+        "ChildOf": [
+            "704"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "85": {
+        "ChildOf": [
+            "79"
+        ],
+        "RelatedAttackPatterns": [
+            "245"
+        ]
+    },
+    "86": {
+        "ChildOf": [
+            "79",
+            "436"
+        ],
+        "RelatedAttackPatterns": [
+            "73",
+            "85",
+            "247"
+        ]
+    },
+    "862": {
+        "ChildOf": [
+            "285"
+        ],
+        "RelatedAttackPatterns": [
+            "665"
+        ]
+    },
+    "863": {
+        "ChildOf": [
+            "285"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "87": {
+        "ChildOf": [
+            "79"
+        ],
+        "RelatedAttackPatterns": [
+            "199"
+        ]
+    },
+    "88": {
+        "ChildOf": [
+            "77"
+        ],
+        "RelatedAttackPatterns": [
+            "88",
+            "174",
+            "137",
+            "41",
+            "460"
+        ]
+    },
+    "89": {
+        "ChildOf": [
+            "943"
+        ],
+        "RelatedAttackPatterns": [
+            "66",
+            "108",
+            "109",
+            "470",
+            "110",
+            "7"
+        ]
+    },
+    "9": {
+        "ChildOf": [
+            "266"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "90": {
+        "ChildOf": [
+            "943"
+        ],
+        "RelatedAttackPatterns": [
+            "136"
+        ]
+    },
+    "908": {
+        "ChildOf": [
+            "665"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "909": {
+        "ChildOf": [
+            "665"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "91": {
+        "ChildOf": [
+            "74"
+        ],
+        "RelatedAttackPatterns": [
+            "83",
+            "250"
+        ]
+    },
+    "910": {
+        "ChildOf": [
+            "672"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "911": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "912": {
+        "ChildOf": [
+            "684"
+        ],
+        "RelatedAttackPatterns": [
+            "190",
+            "133"
+        ]
+    },
+    "913": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "914": {
+        "ChildOf": [
+            "913",
+            "99"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "915": {
+        "ChildOf": [
+            "913"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "916": {
+        "ChildOf": [
+            "328"
+        ],
+        "RelatedAttackPatterns": [
+            "55"
+        ]
+    },
+    "917": {
+        "ChildOf": [
+            "77"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "918": {
+        "ChildOf": [
+            "441"
+        ],
+        "RelatedAttackPatterns": [
+            "664"
+        ]
+    },
+    "92": {
+        "ChildOf": [],
+        "RelatedAttackPatterns": []
+    },
+    "920": {
+        "ChildOf": [
+            "400"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "921": {
+        "ChildOf": [
+            "922"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "922": {
+        "ChildOf": [
+            "664"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "923": {
+        "ChildOf": [
+            "284"
+        ],
+        "RelatedAttackPatterns": [
+            "481",
+            "501",
+            "697",
+            "161"
+        ]
+    },
+    "924": {
+        "ChildOf": [
+            "345"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "925": {
+        "ChildOf": [
+            "940"
+        ],
+        "RelatedAttackPatterns": [
+            "499"
+        ]
+    },
+    "926": {
+        "ChildOf": [
+            "285"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "927": {
+        "ChildOf": [
+            "923",
+            "285"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "93": {
+        "ChildOf": [
+            "74"
+        ],
+        "RelatedAttackPatterns": [
+            "15",
+            "81"
+        ]
+    },
+    "939": {
+        "ChildOf": [
+            "862",
+            "940"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "94": {
+        "ChildOf": [
+            "913",
+            "74"
+        ],
+        "RelatedAttackPatterns": [
+            "242",
+            "77",
+            "35"
+        ]
+    },
+    "940": {
+        "ChildOf": [
+            "923",
+            "346"
+        ],
+        "RelatedAttackPatterns": [
+            "500",
+            "594",
+            "595",
+            "596"
+        ]
+    },
+    "941": {
+        "ChildOf": [
+            "923"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "942": {
+        "ChildOf": [
+            "183",
+            "923",
+            "863"
+        ],
+        "RelatedAttackPatterns": []
+    },
+    "943": {
+        "ChildOf": [
+            "74"
+        ],
+        "RelatedAttackPatterns": [
+            "676"
+        ]
+    },
+    "95": {
+        "ChildOf": [
+            "94"
+        ],
+        "RelatedAttackPatterns": [
+            "35"
+        ]
+    },
+    "96": {
+        "ChildOf": [
+            "94"
+        ],
+        "RelatedAttackPatterns": [
+            "77",
+            "85",
+            "73",
+            "81",
+            "35"
+        ]
+    },
+    "97": {
+        "ChildOf": [
+            "96"
+        ],
+        "RelatedAttackPatterns": [
+            "101",
+            "35"
+        ]
+    },
+    "98": {
+        "ChildOf": [
+            "706",
+            "829"
+        ],
+        "RelatedAttackPatterns": [
+            "193"
+        ]
+    },
+    "99": {
+        "ChildOf": [
+            "74"
+        ],
+        "RelatedAttackPatterns": [
+            "10",
+            "240",
+            "75"
+        ]
+    }
+}
