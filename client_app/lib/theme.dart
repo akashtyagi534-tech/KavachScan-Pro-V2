@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 const String kDefaultApiBase =
-    "https://kavachscan-pro-api-production.up.railway.app";
+    "https://kavachscan-pro-v2.onrender.com";
 
 
 /// Programmatic In-App Vector Brand Logo for KavachScan Client (Obsidian + Emerald/Cyan Shield + Hacker-Eye Iris)
