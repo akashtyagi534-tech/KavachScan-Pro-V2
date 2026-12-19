@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'package:archive/archive.dart';
@@ -16,8 +17,10 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
 
 import 'audit_500_screen.dart';
+import 'agent_war_room_screen.dart';
 import 'api_tamper_screen.dart';
 import 'backend_config.dart';
+import 'local_apk_extractor.dart';
 import 'consultancy_screens.dart';
 import 'enterprise_screens.dart';
 import 'hacker_eye_screens.dart';
@@ -466,6 +469,11 @@ class _LuxuryCommandCenterScreenState extends State<LuxuryCommandCenterScreen>
   final vipKeyCtrl = TextEditingController();
   bool isVipActive = false;
   bool backendTesting = false;
+  // v7.2.0 - unified 1-Click 11-Agent Audit launcher.
+  bool unifiedRunning = false;
+  String unifiedStatus = '';
+  Uint8List? unifiedApkBytes;
+  String? unifiedApkName;
   OtaState otaState = const OtaState();
   bool checkingOta = false;
 
@@ -581,6 +589,134 @@ class _LuxuryCommandCenterScreenState extends State<LuxuryCommandCenterScreen>
       }
     } finally {
       if (mounted) setState(() => backendTesting = false);
+    }
+  }
+
+  // v7.2.0 - unified 1-Click flow: Website URL or APK -> 11-Agent War Room.
+  Future<void> _pickUnifiedApk() async {
+    HapticFeedback.mediumImpact();
+    try {
+      final picked = await FilePicker.platform.pickFiles(
+        type: FileType.any,
+        withData: true,
+      );
+      if (picked == null || picked.files.isEmpty) return;
+      final f = picked.files.first;
+      Uint8List? bytes = f.bytes;
+      if (bytes == null && f.path != null) {
+        bytes = await File(f.path!).readAsBytes();
+      }
+      if (bytes == null || !mounted) return;
+      setState(() {
+        unifiedApkBytes = bytes;
+        unifiedApkName = f.name;
+      });
+    } catch (e) {
+      if (mounted) {
+        showKavachSnack(context, "File picker error: $e", isError: true);
+      }
+    }
+  }
+
+  Future<void> _pickInstalledAppForUnified() async {
+    await _openInstalledAppsPicker(
+      onPicked: (bytes, fileName) {
+        if (!mounted) return;
+        setState(() {
+          unifiedApkBytes = bytes;
+          unifiedApkName = fileName;
+        });
+      },
+    );
+  }
+
+  Future<void> _startUnifiedAudit() async {
+    FocusScope.of(context).unfocus();
+    if (unifiedRunning) return;
+    final bytes = unifiedApkBytes;
+    final apkLabel = unifiedApkName ?? '';
+    var target = urlCtrl.text.trim();
+    var token = '';
+    setState(() {
+      unifiedRunning = true;
+      unifiedStatus = '';
+    });
+    try {
+      if (bytes != null) {
+        setState(() => unifiedStatus =
+            "APK se backend API & website URLs nikaal rahe hain… (30s limit)");
+        // Bounded on-device parse: the extractor caps processed bytes and this
+        // hard 30s timeout guarantees the "Unpacking…" state can never loop.
+        final Future<LocalApkExtraction> extraction = kIsWeb
+            ? LocalApkExtractor.extract(bytes, filename: apkLabel)
+            : Isolate.run(
+                () => LocalApkExtractor.extract(bytes, filename: apkLabel));
+        final local = await extraction.timeout(const Duration(seconds: 30));
+        final candidates = <String>[
+          ...local.origins,
+          if (local.transactionUrl.trim().isNotEmpty) local.transactionUrl,
+          ...local.loginEndpoints,
+          ...local.endpoints,
+          ...local.urls,
+        ]
+            .map((u) => u.trim())
+            .where((u) => u.startsWith('http'))
+            .toList();
+        if (candidates.isNotEmpty) {
+          target =
+              local.origins.isNotEmpty ? local.origins.first : candidates.first;
+        }
+        token = local.autoTestToken.trim();
+        if (candidates.isEmpty && target.isEmpty) {
+          if (mounted) {
+            showKavachSnack(
+                context,
+                "APK me koi backend/website URL nahi mila - Website URL manually daalein.",
+                isError: true);
+          }
+          return;
+        }
+      }
+      if (target.isEmpty) {
+        if (mounted) {
+          showKavachSnack(
+              context,
+              "Website URL daalein ya APK / Installed App select karein.",
+              isError: true);
+        }
+        return;
+      }
+      if (!mounted) return;
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => AgentWarRoomScreen(
+            apiBase: widget.apiBase,
+            targetUrl: target,
+            testToken: token,
+            apkName: apkLabel,
+            isHindi: widget.isHindi,
+          ),
+        ),
+      );
+    } on TimeoutException {
+      if (mounted) {
+        showKavachSnack(
+            context,
+            "APK parsing 30s me complete nahi hui - dobara try karein ya Website URL daalein.",
+            isError: true);
+      }
+    } catch (e) {
+      if (mounted) {
+        showKavachSnack(context, "Audit start error: $e", isError: true);
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          unifiedRunning = false;
+          unifiedStatus = '';
+        });
+      }
     }
   }
 
@@ -4180,18 +4316,9 @@ class _LuxuryCommandCenterScreenState extends State<LuxuryCommandCenterScreen>
   // ==========================================================================
   Widget _buildScreen1CommandCenter() {
     final hi = widget.isHindi;
-    final int displayScore = (result?["security_score"] is int)
-        ? result!["security_score"] as int
-        : 94;
-    final String statusLabel = displayScore >= 80
-        ? "SAFE"
-        : (displayScore >= 50 ? "AT RISK" : "CRITICAL");
-    final Color statusColor = displayScore >= 80
-        ? kElectricEmerald
-        : (displayScore >= 50 ? kAlertOrange : kAlertCrimson);
-
+    final hasApk = unifiedApkBytes != null;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -4213,7 +4340,7 @@ class _LuxuryCommandCenterScreenState extends State<LuxuryCommandCenterScreen>
                     color: const Color(0x1900F5A0),
                   ),
                   child: const Text(
-                    "Pro Max",
+                    "V2",
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -4225,45 +4352,6 @@ class _LuxuryCommandCenterScreenState extends State<LuxuryCommandCenterScreen>
             ),
             Row(
               children: [
-                GestureDetector(
-                  onTap: () => showModalBottomSheet(
-                    context: context,
-                    backgroundColor: Colors.transparent,
-                    isScrollControlled: true,
-                    builder: (_) => Padding(
-                      padding: EdgeInsets.fromLTRB(
-                          14, 14, 14, MediaQuery.of(context).viewInsets.bottom + 14),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (chatMessages.isNotEmpty)
-                            FrostedGlassCard(
-                              padding: const EdgeInsets.all(12),
-                              borderColor: kElectricEmerald,
-                              child: SelectableText(
-                                chatMessages.last["text"] ?? "",
-                                style: const TextStyle(fontSize: 12.5, height: 1.4),
-                              ),
-                            ),
-                          const SizedBox(height: 8),
-                          _buildVoiceCopilotDock(hi),
-                        ],
-                      ),
-                    ),
-                  ),
-                  child: Container(
-                    width: 34,
-                    height: 34,
-                    margin: const EdgeInsets.only(right: 8),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: const Color(0x2800D9F5),
-                      border: Border.all(color: kCyberCyan),
-                    ),
-                    child: const Icon(Icons.smart_toy_rounded,
-                        color: kCyberCyan, size: 18),
-                  ),
-                ),
                 GestureDetector(
                   onTap: widget.onToggleLang,
                   child: Container(
@@ -4301,630 +4389,212 @@ class _LuxuryCommandCenterScreenState extends State<LuxuryCommandCenterScreen>
             ),
           ],
         ),
-        const SizedBox(height: 10),
-        Align(
-          alignment: Alignment.centerRight,
-          child: LiveSyncBadge(
-            ota: otaState,
-            checking: checkingOta,
-            onTap: _syncOta,
-          ),
-        ),
-        const SizedBox(height: 4),
-        OtaUpdateBanner(ota: otaState, onManualCheck: _syncOta),
-        DynamicActionCardsStrip(
-          cards: otaState.dynamicActionCards,
-          onAction: _handleDynamicAction,
-        ),
-        LiveModuleStrip(modules: otaState.dynamicModules),
-
-        // 3-Ring Cyber Health Gauge
-        SizedBox(
-          height: 215,
-          child: AnimatedBuilder(
-            animation: _animCtrl,
-            builder: (context, _) => CustomPaint(
-              painter: ThreeRingCyberGaugePainter(
-                  score: displayScore, pulseValue: _animCtrl.value),
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    RichText(
-                      text: TextSpan(
-                        children: [
-                          TextSpan(
-                            text: "$displayScore",
-                            style: const TextStyle(
-                                fontSize: 46,
-                                fontWeight: FontWeight.w900,
-                                color: Colors.white),
-                          ),
-                          const TextSpan(
-                            text: "/100",
-                            style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.white70),
-                          ),
-                        ],
-                      ),
+        const SizedBox(height: 20),
+        FrostedGlassCard(
+          borderColor: kElectricEmerald.withOpacity(0.7),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(7),
+                    decoration: BoxDecoration(
+                      color: kElectricEmerald.withOpacity(0.14),
+                      borderRadius: BorderRadius.circular(10),
+                      border:
+                          Border.all(color: kElectricEmerald.withOpacity(0.55)),
                     ),
-                    Text(
-                      statusLabel,
+                    child: const Icon(Icons.rocket_launch_rounded,
+                        color: kElectricEmerald, size: 18),
+                  ),
+                  const SizedBox(width: 9),
+                  const Expanded(
+                    child: Text(
+                      "1-Click Full Audit + 11-Agent War Room",
                       style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 2.2,
-                        color: statusColor,
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                hi
+                    ? "Website URL daalein, ya APK file / Installed App select karein. Ek button dabate hi 11 agents milkar authorized defensive audit chalayenge."
+                    : "Enter a website URL, or pick an APK file / installed app. One tap sends all 11 agents into an authorized defensive audit.",
+                style: const TextStyle(
+                    fontSize: 11, height: 1.4, color: Colors.white70),
+              ),
+              const SizedBox(height: 14),
+              TextField(
+                controller: urlCtrl,
+                keyboardType: TextInputType.url,
+                textInputAction: TextInputAction.go,
+                onSubmitted: (_) => _startUnifiedAudit(),
+                decoration: InputDecoration(
+                  labelText: hi ? "Website URL" : "Website URL",
+                  hintText: "https://client-app.com",
+                  prefixIcon: const Icon(Icons.language_rounded, size: 18),
+                  border: const OutlineInputBorder(),
+                  isDense: true,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: kCyberCyan,
+                        side: BorderSide(color: kCyberCyan.withOpacity(0.6)),
+                        padding: const EdgeInsets.symmetric(vertical: 11),
+                      ),
+                      onPressed: unifiedRunning ? null : _pickUnifiedApk,
+                      icon: const Icon(Icons.upload_file_rounded, size: 17),
+                      label: const Text("APK File",
+                          style: TextStyle(
+                              fontWeight: FontWeight.w800, fontSize: 11.5)),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: kElectricEmerald,
+                        side: BorderSide(
+                            color: kElectricEmerald.withOpacity(0.6)),
+                        padding: const EdgeInsets.symmetric(vertical: 11),
+                      ),
+                      onPressed:
+                          unifiedRunning ? null : _pickInstalledAppForUnified,
+                      icon: const Icon(Icons.apps_rounded, size: 17),
+                      label: const Text("Installed App",
+                          style: TextStyle(
+                              fontWeight: FontWeight.w800, fontSize: 11.5)),
+                    ),
+                  ),
+                ],
+              ),
+              if (hasApk) ...[
+                const SizedBox(height: 10),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: kCyberCyan.withOpacity(0.08),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: kCyberCyan.withOpacity(0.4)),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.android_rounded,
+                          size: 16, color: kCyberCyan),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          "${unifiedApkName ?? 'selected.apk'}  •  ${_formatBytesBadge(unifiedApkBytes!.length)}",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              fontSize: 10.5,
+                              color: kCyberCyan,
+                              fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: unifiedRunning
+                            ? null
+                            : () => setState(() {
+                                  unifiedApkBytes = null;
+                                  unifiedApkName = null;
+                                }),
+                        child: const Icon(Icons.close_rounded,
+                            size: 16, color: Colors.white54),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 14),
+              SizedBox(
+                width: double.infinity,
+                height: 54,
+                child: ElevatedButton.icon(
+                  onPressed: unifiedRunning ? null : _startUnifiedAudit,
+                  icon: unifiedRunning
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2.2, color: kObsidianBg),
+                        )
+                      : const Icon(Icons.rocket_launch_rounded, size: 21),
+                  label: Text(
+                    unifiedRunning
+                        ? "STARTING 11-AGENT WAR ROOM…"
+                        : "🚀 Start 1-Click 11-Agent Audit",
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w900, fontSize: 14),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: kElectricEmerald,
+                    foregroundColor: kObsidianBg,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                  ),
+                ),
+              ),
+              if (unifiedStatus.isNotEmpty) ...[
+                const SizedBox(height: 9),
+                Row(
+                  children: [
+                    const SizedBox(
+                      width: 12,
+                      height: 12,
+                      child: CircularProgressIndicator(
+                          strokeWidth: 2, color: kCyberCyan),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        unifiedStatus,
+                        style: const TextStyle(
+                            color: kCyberCyan, fontSize: 10.5),
                       ),
                     ),
                   ],
                 ),
-              ),
-            ),
+              ],
+            ],
           ),
         ),
-        const SizedBox(height: 10),
-
-        // 2x2 Quick-Launch Grid
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: 1.38,
-          children: [
-            _build2x2Tile(
-              id: 'WEBSITE',
-              title: "Website Audit",
-              leftIcon: Icons.language_rounded,
-              rightIcon: Icons.travel_explore_rounded,
-              accent: kCyberCyan,
-              onTap: () => setState(() {
-                activeActionCard = 'WEBSITE';
-                scanError = null;
-              }),
-            ),
-            _build2x2Tile(
-              id: 'APK_OBB',
-              title: "APK/OBB Upload",
-              leftIcon: Icons.inventory_2_outlined,
-              rightIcon: Icons.android_rounded,
-              accent: kElectricEmerald,
-              onTap: () async {
-                setState(() {
-                  activeActionCard = 'APK_OBB';
-                  scanError = null;
-                });
-                await pickBinaryFile();
-              },
-            ),
-            _build2x2Tile(
-              id: 'GITHUB',
-              title: "GitHub Secrets",
-              leftIcon: Icons.code_rounded,
-              rightIcon: Icons.vpn_key_outlined,
-              accent: kElectricEmerald,
-              onTap: () => setState(() {
-                activeActionCard = 'GITHUB';
-                if (urlCtrl.text.trim().isEmpty) {
-                  urlCtrl.text = "https://github.com/";
-                }
-                scanError = null;
-              }),
-            ),
-            _build2x2Tile(
-              id: 'LAB50',
-              title: "50-Tool Hacker Lab",
-              leftIcon: Icons.terminal_rounded,
-              rightIcon: Icons.security_rounded,
-              accent: kCyberCyan,
-              onTap: () => setState(() {
-                activeActionCard = 'LAB50';
-                bottomDockIndex = 2;
-              }),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        Row(
-          children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: kElectricEmerald,
-                  backgroundColor: const Color(0xFF0A1424),
-                  side: BorderSide(color: kElectricEmerald.withOpacity(0.65)),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16)),
-                ),
-                onPressed: scanning ? null : _openInstalledAppsPicker,
-                icon: const Icon(Icons.apps_rounded, size: 18),
-                label: Text(
-                  hi ? "Installed Apps Audit" : "Installed Apps Audit",
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w800, fontSize: 12),
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: kAlertOrange,
-                  backgroundColor: const Color(0xFF140D12),
-                  side: BorderSide(color: kAlertOrange.withOpacity(0.75)),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16)),
-                ),
-                onPressed: () =>
-                    _openLivePocReconLab(initialTool: 'repeater'),
-                icon: const Icon(Icons.swap_horiz_rounded, size: 18),
-                label: const Text(
-                  "Burp / MITM Lab",
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontWeight: FontWeight.w900, fontSize: 12),
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-
-        if (activeActionCard == 'APK_OBB')
-          _buildApkObbDropzoneCapsule(hi)
-        else
-          _buildUrlInputCapsule(hi),
-        if (activeActionCard != 'APK_OBB' && activeActionCard != 'LAB50') ...[
-          const SizedBox(height: 8),
-          _buildSessionVaultCard(),
-        ],
-
-        const SizedBox(height: 12),
-        // Ultra-Pro Quick Launch Row (Live PoC Lab, QR Guard, Agency War-Room, Handover/PDF, Auto-Heal PR)
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: kGlassSurface.withOpacity(0.4),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: Colors.white12),
+          ),
           child: Row(
             children: [
-              _buildUltraQuickChip(
-                icon: Icons.security_rounded,
-                label: "Live PoC Recon Lab (9)",
-                color: kElectricEmerald,
-                onTap: () => _openLivePocReconLab(),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.qr_code_scanner_rounded,
-                label: "QR & Link Guard",
-                color: kCyberCyan,
-                onTap: () => showModalBottomSheet(
-                  context: context,
-                  backgroundColor: Colors.transparent,
-                  isScrollControlled: true,
-                  builder: (_) => QrPhishingScannerSheet(
-                    apiBase: widget.apiBase,
-                    isHindi: hi,
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.radar_rounded,
-                label: "Agency War-Room (25)",
-                color: kAlertOrange,
-                onTap: () => showModalBottomSheet(
-                  context: context,
-                  backgroundColor: Colors.transparent,
-                  isScrollControlled: true,
-                  builder: (_) => AgencyWarRoomSheet(apiBase: widget.apiBase),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.verified_user_rounded,
-                label: "Handover & PDF Seal",
-                color: kElectricEmerald,
-                onTap: () => showModalBottomSheet(
-                  context: context,
-                  backgroundColor: Colors.transparent,
-                  isScrollControlled: true,
-                  builder: (_) => HandoverAndTrustSealSheet(
-                    apiBase: widget.apiBase,
-                    currentResult: result,
-                    auditorName:
-                        widget.user["full_name"]?.toString() ?? "Kavach Auditor",
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.auto_fix_high_rounded,
-                label: "Auto-Heal GitHub PR",
-                color: kElectricEmerald,
-                onTap: () => showAutoHealPrSheet(
-                  context: context,
-                  apiBase: widget.apiBase,
-                  initialTarget: urlCtrl.text.trim().isNotEmpty
-                      ? urlCtrl.text.trim()
-                      : (result?["target_name"] ?? "").toString(),
-                  findings: (result?["findings"] as List<dynamic>?) ?? [],
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.bolt_rounded,
-                label: "1-Click Full Audit",
-                color: kElectricEmerald,
-                onTap: _openUnifiedAudit,
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.account_balance_wallet_rounded,
-                label: "Test ID Tamper (₹10→₹500)",
-                color: kAlertOrange,
-                onTap: _openTamperPoc,
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.science,
-                label: "Token Tampering",
-                color: kCyberCyan,
-                onTap: _openTamperPoc,
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.admin_panel_settings_rounded,
-                label: "Target Admin Panel",
-                color: kAlertCrimson,
-                onTap: _openTamperPoc,
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.psychology_alt_rounded,
-                label: "One-Click Deep AI",
-                color: kCyberCyan,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => OneClickDeepAgentScreen(
-                      apiBase: widget.apiBase,
-                      isHindi: widget.isHindi,
-                      initialTarget: urlCtrl.text.trim().isNotEmpty
-                          ? urlCtrl.text.trim()
-                          : (result?["target_name"] ?? "").toString(),
-                    ),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.verified_rounded,
-                label: "APK Trust Score",
-                color: kElectricEmerald,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => APKTrustScreen(
-                        apiBase: widget.apiBase, currentResult: result),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.sensors_rounded,
-                label: "Risk Signals",
-                color: kCyberCyan,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => AttackSurfaceScreen(
-                      apiBase: widget.apiBase,
-                      initialUrl: urlCtrl.text.trim().isNotEmpty
-                          ? urlCtrl.text.trim()
-                          : (result?["target_name"] ?? "https://example.com")
-                              .toString(),
-                    ),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.checklist_rtl_rounded,
-                label: "Fix Priority",
-                color: kAlertOrange,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => FixPriorityScreen(
-                        apiBase: widget.apiBase, currentResult: result),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.compare_arrows_rounded,
-                label: "Before vs After",
-                color: kCyberCyan,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => CompareScreen(
-                      apiBase: widget.apiBase,
-                      initialTarget: (result?["target_name"] ??
-                              urlCtrl.text.trim())
-                          .toString(),
-                      localHistory: scanHistory,
-                    ),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.photo_library_rounded,
-                label: "Evidence Vault",
-                color: kElectricEmerald,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => EvidenceVaultScreen(currentResult: result),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.picture_as_pdf_rounded,
-                label: "Tech & Exec PDF",
-                color: kAlertOrange,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => ReportScreen(
-                      apiBase: widget.apiBase,
-                      currentResult: result,
-                      auditorName: widget.user["full_name"]?.toString() ??
-                          "Kavach Auditor",
-                    ),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.track_changes_rounded,
-                label: "Client Tracker",
-                color: kCyberCyan,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => ClientTrackerScreen(apiBase: widget.apiBase),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.share_rounded,
-                label: "Client Review PDF",
-                color: kElectricEmerald,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => ApkReviewSheetScreen(
-                      apiBase: widget.apiBase,
-                      currentResult: result,
-                      agencyName: agencyName,
-                      agencyContact: agencyContact,
-                      agencyTagline: agencyTagline,
-                      onVoiceNarrate: (txt) =>
-                          _voice.speakText(apiBase: widget.apiBase, text: txt),
-                    ),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.wifi_tethering_rounded,
-                label: "Live Packet Stream",
-                color: kAlertOrange,
-                onTap: () => showModalBottomSheet(
-                  context: context,
-                  backgroundColor: Colors.transparent,
-                  isScrollControlled: true,
-                  builder: (_) => LivePacketInspectorSheet(
-                    apiBase: widget.apiBase,
-                    initialUrl: urlCtrl.text.trim().isNotEmpty
-                        ? urlCtrl.text.trim()
-                        : (result?["target_name"] ?? "https://example.com")
-                            .toString(),
-                    authHeaders: _buildSessionAuthHeaders(),
-                    onSpeak: (txt) =>
-                        _voice.speakText(apiBase: widget.apiBase, text: txt),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.account_balance_wallet_rounded,
-                label: "Wallet & Branding",
-                color: kCyberCyan,
-                onTap: () => showModalBottomSheet(
-                  context: context,
-                  backgroundColor: Colors.transparent,
-                  isScrollControlled: true,
-                  builder: (_) => WalletAndBrandingSheet(
-                    apiBase: widget.apiBase,
-                    mobile: (widget.user["mobile"] ?? "9876543210").toString(),
-                    onBrandingSaved: (n, c, t) {
-                      if (mounted) {
-                        setState(() {
-                          agencyName = n;
-                          agencyContact = c;
-                          agencyTagline = t;
-                        });
-                      }
-                    },
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.fact_check_rounded,
-                label: "1,850+ Red-Team Checks",
-                color: kCyberCyan,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => Audit500ExplorerScreen(
-                      apiBase: widget.apiBase,
-                      currentResult: result,
-                      authHeaders: _buildSessionAuthHeaders(),
-                      onAskCopilot: (question) async {
-                        await askAiSecurityCopilot(
-                            presetQuestion: question, autoSpeak: true);
-                      },
-                    ),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.visibility_rounded,
-                label: "Hacker-Eye X-Ray",
-                color: kAlertCrimson,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => HackerEntryMapScreen(
-                      apiBase: widget.apiBase,
-                      initialUrl: urlCtrl.text.trim().isNotEmpty
-                          ? urlCtrl.text.trim()
-                          : (result?["target_name"]?.toString() ??
-                              "https://example.com"),
-                      authHeaders: _buildSessionAuthHeaders(),
-                      user: widget.user,
-                      agencyName: agencyName,
-                      agencyContact: agencyContact,
-                      currentApkResult: result,
-                      initialBearerJwt: bearerTokenCtrl.text.trim().isNotEmpty
-                          ? bearerTokenCtrl.text.trim()
-                          : null,
-                      onVoiceNarrate: (txt) =>
-                          _voice.speakText(apiBase: widget.apiBase, text: txt),
-                    ),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.hub_rounded,
-                label: "Traffic Sandbox",
-                color: kElectricEmerald,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => LiveTrafficSandboxScreen(
-                      apiBase: widget.apiBase,
-                      initialUrl: urlCtrl.text.trim().isNotEmpty
-                          ? urlCtrl.text.trim()
-                          : (result?["target_name"]?.toString() ??
-                              "https://example.com"),
-                      authHeaders: _buildSessionAuthHeaders(),
-                      user: widget.user,
-                      agencyName: agencyName,
-                      agencyContact: agencyContact,
-                      onVoiceExplain: (txt) =>
-                          _voice.speakText(apiBase: widget.apiBase, text: txt),
-                    ),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.work_rounded,
-                label: "Deal Vault CRM",
-                color: kCyberCyan,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => ClientDealVaultScreen(
-                      apiBase: widget.apiBase,
-                      agencyName: agencyName,
-                      agencyContact: agencyContact,
-                    ),
-                  ),
-                ),
-              ),
-              _buildUltraQuickChip(
-                icon: Icons.request_quote_rounded,
-                label: "Quote & UPI PDF",
-                color: kAlertOrange,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => QuotationBuilderScreen(
-                      apiBase: widget.apiBase,
-                      targetName: urlCtrl.text.trim().isNotEmpty
-                          ? urlCtrl.text.trim()
-                          : (result?["target_name"]?.toString() ??
-                              "Client Asset"),
-                      securityScore: int.tryParse(
-                              "${result?['security_score'] ?? 80}") ??
-                          80,
-                      findings:
-                          (result?["findings"] as List<dynamic>?) ?? const [],
-                      agencyName: agencyName,
-                      agencyContact: agencyContact,
-                    ),
-                  ),
+              const Icon(Icons.tune_rounded, size: 16, color: Colors.white38),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  hi
+                      ? "Manual tools Lab tab me hain • Backend URL Settings me"
+                      : "Manual tools live in the Lab tab • Backend URL in Settings",
+                  style:
+                      const TextStyle(color: Colors.white38, fontSize: 10.5),
                 ),
               ),
             ],
           ),
         ),
-
-        if (scanError != null) ...[
-          const SizedBox(height: 12),
-          FrostedGlassCard(
-            padding: const EdgeInsets.all(12),
-            borderColor: kAlertCrimson,
-            child: Text(scanError!,
-                style: const TextStyle(color: kAlertCrimson, fontSize: 12)),
-          ),
-        ],
-
-        if (scanning) ...[
-          const SizedBox(height: 14),
-          FrostedGlassCard(
-            padding: const EdgeInsets.all(14),
-            borderColor: kCyberCyan,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(
-                          strokeWidth: 2.4, color: kElectricEmerald),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        "Scanning CHK-${_liveChkIndex.toString().padLeft(3, '0')}/1000  •  ${_liveChkCategory(_liveChkIndex)}",
-                        style: const TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w800,
-                            color: kElectricEmerald),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: LinearProgressIndicator(
-                    value: (_liveChkIndex / 1000.0).clamp(0.02, 1.0),
-                    minHeight: 5,
-                    backgroundColor: const Color(0xFF0A1424),
-                    color: kCyberCyan,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  activeActionCard == 'APK_OBB'
-                      ? "Unpacking APK/OBB binary archive (Manifest, DEX, .so & Secrets)..."
-                      : "Probing live DNS, TLS, WAF, headers, cloud DBs & sensitive paths...",
-                  style: const TextStyle(fontSize: 11.5, color: kCyberCyan),
-                ),
-              ],
-            ),
-          ),
-        ],
       ],
     );
   }

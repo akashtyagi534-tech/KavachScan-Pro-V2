@@ -5,6 +5,7 @@
 ## Highlights
 
 - **Executive 2-Button UI**: `🚀 RUN COMPLETE 1-TAP AUDIT` and `📄 Download Complete Master PoC PDF` — every manual tool lives in a collapsed `⚙️ Advanced Manual Tools & Settings` drawer.
+- **Unified 1-Click Home**: one input (Website URL or APK file / installed app) and one `🚀 Start 1-Click 11-Agent Audit` button. APK parsing is capped at 30 seconds and extracted backend/website URLs are fed straight into the War Room.
 - **11-Agent War Room** (`client_app/lib/agent_war_room_screen.dart`): pressing the 1-tap audit opens a live war room with 11 cartoon specialists, inter-agent chat, collapsible thinking/tracking lines, auto-scroll with a Jump-to-Live pill, a progress bar and a Security Score gauge.
 - **Real-time streaming**: `POST /api/warroom/start`, `GET /api/warroom/stream/{job_id}` (SSE with a `: heartbeat` every 10s for Render's proxy) and `GET /api/warroom/events/{job_id}?since=<index>` polling fallback. The app reconnects automatically and shows a "Waking up Render 11-Agent Engine…" state on cold start.
 - **Hacktool-all engine imported intact** under `backend/hacktool_engine/` from `akashtyagi534-tech/Hacktool-all` (`feat/memory-governor`): `agentic/`, `recon/`, `recon_orchestrator/`, `scanners/`, `skills/` and `AGENTS.md`, plus the `warroom/` adapter that runs only safe, authorized, non-destructive defensive checks.
