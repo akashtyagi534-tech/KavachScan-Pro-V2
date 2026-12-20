@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'package:archive/archive.dart';
@@ -19,8 +18,8 @@ import 'package:share_plus/share_plus.dart';
 import 'audit_500_screen.dart';
 import 'agent_war_room_screen.dart';
 import 'api_tamper_screen.dart';
+import 'apk_audit_bridge.dart';
 import 'backend_config.dart';
-import 'local_apk_extractor.dart';
 import 'consultancy_screens.dart';
 import 'enterprise_screens.dart';
 import 'hacker_eye_screens.dart';
@@ -645,28 +644,35 @@ class _LuxuryCommandCenterScreenState extends State<LuxuryCommandCenterScreen>
       if (bytes != null) {
         setState(() => unifiedStatus =
             "APK se backend API & website URLs nikaal rahe hain… (30s limit)");
-        // Bounded on-device parse: the extractor caps processed bytes and this
-        // hard 30s timeout guarantees the "Unpacking…" state can never loop.
-        final Future<LocalApkExtraction> extraction = kIsWeb
-            ? LocalApkExtractor.extract(bytes, filename: apkLabel)
-            : Isolate.run(
-                () => LocalApkExtractor.extract(bytes, filename: apkLabel));
-        final local = await extraction.timeout(const Duration(seconds: 30));
+        // Bounded on-device parse: the top-level isolate entry receives only
+        // primitives and returns a plain Map, so no State/Widget/BuildContext
+        // can ever be captured (the "unsendable isolate message" fix).
+        final extracted = await extractApkForAudit(bytes, apkLabel);
+        final origins =
+            (extracted['origins'] as List?)?.cast<String>() ?? const <String>[];
+        final transactionUrl =
+            (extracted['transaction_url'] ?? '').toString();
+        final loginEndpoints =
+            (extracted['login_endpoints'] as List?)?.cast<String>() ??
+                const <String>[];
+        final endpoints =
+            (extracted['endpoints'] as List?)?.cast<String>() ?? const <String>[];
+        final urls =
+            (extracted['urls'] as List?)?.cast<String>() ?? const <String>[];
         final candidates = <String>[
-          ...local.origins,
-          if (local.transactionUrl.trim().isNotEmpty) local.transactionUrl,
-          ...local.loginEndpoints,
-          ...local.endpoints,
-          ...local.urls,
+          ...origins,
+          if (transactionUrl.trim().isNotEmpty) transactionUrl,
+          ...loginEndpoints,
+          ...endpoints,
+          ...urls,
         ]
             .map((u) => u.trim())
             .where((u) => u.startsWith('http'))
             .toList();
         if (candidates.isNotEmpty) {
-          target =
-              local.origins.isNotEmpty ? local.origins.first : candidates.first;
+          target = origins.isNotEmpty ? origins.first : candidates.first;
         }
-        token = local.autoTestToken.trim();
+        token = (extracted['auto_test_token'] ?? '').toString().trim();
         if (candidates.isEmpty && target.isEmpty) {
           if (mounted) {
             showKavachSnack(
