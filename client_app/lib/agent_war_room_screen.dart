@@ -10,6 +10,7 @@ import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'local_war_room_engine.dart';
+import 'request_inspector_screen.dart';
 import 'theme.dart';
 
 /// v7.1.0 - 11-Agent War Room.
@@ -458,6 +459,75 @@ class _AgentWarRoomScreenState extends State<AgentWarRoomScreen> {
   Color _agentColor(String agentId) {
     final match = _agents.where((a) => a.id == agentId);
     return match.isEmpty ? kCyberCyan : match.first.color;
+  }
+
+  // ---------------------------------------------------------------------------
+  // v7.3.0 - War Room -> Authorized Request Inspector bridge
+  // ---------------------------------------------------------------------------
+  String? _endpointFromEvent(WarRoomEvent e) {
+    final text = '${e.targetPosition} ${e.message}';
+    final match = RegExp(r'https?://[^\s\]\)>,;]+').firstMatch(text);
+    if (match == null) return null;
+    final url = match
+        .group(0)!
+        .replaceAll(RegExp(r'[.,;:]+$'), '');
+    final uri = Uri.tryParse(url);
+    if (uri == null || uri.host.isEmpty) return null;
+    return url;
+  }
+
+  List<String> _detectedParams(WarRoomEvent e, String url) {
+    final out = <String>[];
+    final marker =
+        RegExp(r'\[(header|cookie|query|offset):([^\]]+)\]');
+    for (final m in marker.allMatches(e.targetPosition)) {
+      final kind = m.group(1)!;
+      final name = m.group(2)!;
+      if (kind != 'offset') out.add('$kind:$name');
+    }
+    final uri = Uri.tryParse(url);
+    if (uri != null) {
+      for (final key in uri.queryParameters.keys) {
+        final tag = 'query:$key';
+        if (!out.contains(tag)) out.add(tag);
+      }
+    }
+    return out;
+  }
+
+  void _openRequestInspector(WarRoomEvent e) {
+    final url = _endpointFromEvent(e);
+    if (url == null) return;
+    final detected = _detectedParams(e, url);
+    final headers = <String, String>{'Accept': 'application/json, */*'};
+    final token = widget.testToken.trim();
+    if (token.isNotEmpty) headers['Authorization'] = 'Bearer $token';
+    for (final param in detected) {
+      if (param.startsWith('header:')) {
+        headers.putIfAbsent(param.substring(7), () => '');
+      } else if (param.startsWith('cookie:')) {
+        final name = param.substring(7);
+        final existing = headers['Cookie'] ?? '';
+        headers['Cookie'] = existing.isEmpty ? '$name=' : '$existing; $name=';
+      }
+    }
+    final query = <String, String>{};
+    final uri = Uri.tryParse(url);
+    if (uri != null) query.addAll(uri.queryParameters);
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => RequestInspectorScreen(
+          apiBase: widget.apiBase,
+          targetUrl: url,
+          method: 'GET',
+          initialHeaders: headers,
+          initialQuery: query,
+          detectedParameters: detected,
+          warRoomFix: e.fixCode,
+          isHindi: widget.isHindi,
+        ),
+      ),
+    );
   }
 
   int get _doneCount => _agents
@@ -992,6 +1062,28 @@ class _AgentWarRoomScreenState extends State<AgentWarRoomScreen> {
                   ),
                 ),
             ],
+          ],
+          // v7.3.0 - after the audit, every finding can jump into the
+          // Authorized Request Inspector & Replay Lab with the URL prefilled.
+          if (_done && e.status == 'found' && e.agentId != 'A08' && _endpointFromEvent(e) != null) ...[
+            const SizedBox(height: 6),
+            SizedBox(
+              height: 30,
+              child: OutlinedButton.icon(
+                onPressed: () => _openRequestInspector(e),
+                icon: const Icon(Icons.science_rounded, size: 14),
+                label: const Text(
+                  '🧪 Open in Tamper Test Lab',
+                  style:
+                      TextStyle(fontSize: 9.3, fontWeight: FontWeight.w900),
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: kCyberCyan,
+                  side: BorderSide(color: kCyberCyan.withOpacity(0.55)),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                ),
+              ),
+            ),
           ],
         ],
       ),
